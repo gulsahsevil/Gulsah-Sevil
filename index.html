@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gülşah Sevil | Kişisel Site</title>
-<meta name="description" content="Gülşah Sevil – İZÜ Sosyal Hizmet öğrencisi. Kitaplar, şiir, müzik, tiyatro, çay ve hayata dair küçük bir dünya.">
+<meta name="description" content="Gülşah Sevil – İZÜ Sosyal Hizmet öğrencisi. Kitaplar, şiir, müzik, tiyatro, fotoğraf, çay ve hayata dair küçük bir dünya.">
 <meta property="og:title" content="Gülşah Sevil">
 <meta property="og:description" content="Önce kendi içimde açmalı çiçekler. 🌷">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
@@ -52,7 +52,7 @@ nav ul a{text-decoration:none;font-size:.85rem;padding:6px 12px;border-radius:20
 nav ul a:hover{background:var(--t);color:#fff}
 .tools button{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem;margin-left:6px;color:var(--txt)}
 #menu{display:none}
-@media(max-width:1020px){
+@media(max-width:1100px){
   nav ul{position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:14px;display:none;border-bottom:1px solid var(--line)}
   nav ul.open{display:flex}#menu{display:inline-block}
 }
@@ -91,14 +91,7 @@ nav ul a:hover{background:var(--t);color:#fff}
 .stat{text-align:center}
 .stat b{display:block;font-size:2.8rem;font-family:'Playfair Display';background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* TIMELINE */
-.timeline{position:relative;max-width:760px;margin:auto}
-.timeline::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(var(--t),var(--vio),var(--coral))}
-.tl{position:relative;padding-left:64px;margin-bottom:28px}
-.tl::before{content:attr(data-e);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--card);border:3px solid var(--t);display:grid;place-items:center;font-size:1.2rem}
-.tl small{color:var(--coral);font-weight:600}
-
-/* BOOK SHELF ANIMATION */
+/* BOOK SHELF */
 .shelfwrap{margin-top:26px;padding:30px 16px 0;border-radius:18px;background:linear-gradient(#0000,#14b8a615)}
 .shelf{display:flex;align-items:flex-end;justify-content:center;gap:5px;flex-wrap:wrap;border-bottom:14px solid #8b5a2b;border-radius:0 0 8px 8px;box-shadow:0 14px 0 -4px #5b3a1a55;min-height:200px;padding:0 10px}
 .spine{writing-mode:vertical-rl;text-orientation:mixed;height:var(--h);min-width:46px;padding:12px 8px;border-radius:6px 6px 2px 2px;color:#fff;font:600 .82rem 'Poppins';letter-spacing:.5px;cursor:pointer;box-shadow:inset -4px 0 0 #0003,inset 3px 0 0 #fff3,0 4px 8px #0003;transform-origin:bottom center;transition:transform .35s,box-shadow .35s;position:relative;text-align:center;border:none}
@@ -128,15 +121,30 @@ nav ul a:hover{background:var(--t);color:#fff}
 .vinyl{width:130px;height:130px;margin:0 auto 18px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#222 3px 6px);display:grid;place-items:center;animation:spin 5s linear infinite;box-shadow:var(--shadow)}
 .vinyl span{width:46px;height:46px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-size:1.3rem}
 @keyframes spin{to{transform:rotate(360deg)}}
+.manco{width:190px;height:190px;object-fit:cover;object-position:top;border-radius:50%;border:5px solid var(--coral);margin:0 auto 10px;display:block;box-shadow:var(--shadow)}
+.mancocap{font-family:'Caveat';font-size:1.5rem;color:var(--coral);margin-bottom:14px}
 
 /* THEATRE */
 .theatre{display:grid;grid-template-columns:1fr 1.3fr;gap:26px;align-items:center}
 @media(max-width:800px){.theatre{grid-template-columns:1fr}}
-.poster{aspect-ratio:3/4;border-radius:20px;background:linear-gradient(160deg,#3b0764,#be185d,#f59e0b);display:grid;place-items:center;text-align:center;color:#fff;font-family:'Playfair Display';font-size:2rem;position:relative;overflow:hidden}
-.poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#ffffff55,transparent 60%);animation:spot 4s ease-in-out infinite alternate}
-@keyframes spot{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+.poster{aspect-ratio:3/4;border-radius:20px;background:linear-gradient(160deg,#3b0764,#be185d,#f59e0b);display:grid;place-items:center;text-align:center;color:#fff;font-family:'Playfair Display';font-size:2rem;position:relative;overflow:hidden;box-shadow:var(--shadow)}
 .poster span{position:relative}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;z-index:1}
 blockquote{border-left:4px solid var(--t);padding-left:16px;font-style:italic;margin-top:14px}
+
+/* PHOTOS */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}
+.ph{aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow);background:var(--grad)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ph:hover img{transform:scale(1.1) rotate(1deg)}
+#lb{position:fixed;inset:0;background:#000d;z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#lb.open{display:flex}
+#lbimg{max-width:92vw;max-height:78vh;border-radius:14px;box-shadow:0 10px 40px #000}
+#lbcap{color:#fff;margin-top:12px;font-size:.95rem}
+.lbx{position:absolute;top:16px;right:26px;color:#fff;font-size:2.6rem;cursor:pointer;line-height:1}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);background:#ffffff33;border:none;color:#fff;font-size:2.4rem;width:52px;height:52px;border-radius:50%;cursor:pointer}
+.lbn:hover{background:#ffffff66}
+#lbp{left:14px}#lbnx{right:14px}
 
 /* TEA */
 .tea{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:linear-gradient(135deg,#fef3c722,#ff6b8b11,#14b8a622)}
@@ -154,11 +162,8 @@ blockquote{border-left:4px solid var(--t);padding-left:16px;font-style:italic;ma
 .stage.brewing .liquid{height:78%;background:linear-gradient(#d97706,#7f1d1d)}
 .glass::after{content:"";position:absolute;top:8px;left:12px;width:10px;height:60%;background:#ffffff88;border-radius:10px;filter:blur(1px)}
 .saucer{width:170px;height:20px;margin:-6px auto 0;border-radius:50%;background:linear-gradient(#fff,#fca5a5);box-shadow:0 8px 14px #0004;border:2px solid #f87171}
-.sugar{position:absolute;right:10%;bottom:18px;font-size:1.4rem}
-.status{margin-top:16px;font-family:'Caveat';font-size:1.6rem;color:var(--coral);min-height:1.6em}
-.teapot{font-size:2.4rem;display:inline-block}
-.stage.brewing .teapot{animation:pour 2s ease-in-out}
-@keyframes pour{50%{transform:rotate(-25deg) translateY(-6px)}}
+.status{margin:16px 0 10px;font-family:'Caveat';font-size:1.6rem;color:var(--coral);min-height:1.6em}
+.clock{display:inline-block;font-family:'Caveat';font-size:1.3rem;padding:2px 16px;border-radius:30px;background:#ff6b8b22;margin-bottom:10px}
 
 /* QUIZ */
 .quiz{max-width:640px;margin:auto;text-align:center}
@@ -177,7 +182,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 
 /* PRINT = CV */
 @media print{
-  nav,#top,canvas,#progress,.cta,.scroll,#quiz,#music,#tea,#poems,.noprint,footer{display:none!important}
+  nav,#top,canvas,#progress,.cta,.scroll,#quiz,#music,#tea,#poems,#foto,#lb,.noprint,footer{display:none!important}
   body{background:#fff;color:#000}
   .reveal{opacity:1!important;transform:none!important}
   section{padding:20px 0;page-break-inside:avoid}
@@ -199,6 +204,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <li><a href="#poems" data-en="Poetry">Şiir</a></li>
     <li><a href="#music" data-en="Music">Müzik</a></li>
     <li><a href="#theatre" data-en="Theatre">Tiyatro</a></li>
+    <li><a href="#foto" data-en="Photos">Fotoğraf</a></li>
     <li><a href="#tea" data-en="Tea">Çay</a></li>
     <li><a href="#quiz" data-en="Quiz">Quiz</a></li>
     <li><a href="#contact" data-en="Contact">İletişim</a></li>
@@ -263,7 +269,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <div class="card stat reveal"><b data-n="17">0</b>kitapla yolculuk</div>
     <div class="card stat reveal"><b data-n="2">0</b>devam eden kurs</div>
     <div class="card stat reveal"><b data-n="2">0</b>sevdiğim şiir</div>
-    <div class="card stat reveal"><b data-n="1">0</b>unutulmaz oyun: Toz</div>
+    <div class="card stat reveal"><b data-n="15">0</b>kare, sitemde</div>
   </div>
 </section>
 
@@ -337,7 +343,6 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
       <div class="by">Yahya Kemal Beyatlı</div><br>
       <div class="headline">Uzaklaşan bir geminin ardında kalan sessizlik.</div><br>
       <p>Veda, hüzün ve zamanın akışı; hepsi tek bir sahnede.</p>
-      <!-- İstersen sevdiğin dizeyi buraya kendin ekleyebilirsin: <p class="quote">...</p> -->
     </div>
     <div class="card poemcard sis reveal">
       <div class="big">🌫️</div>
@@ -345,7 +350,6 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
       <div class="by">Tevfik Fikret</div><br>
       <div class="headline">Üzerine çöken puslu bir havada derin bir sorgulama.</div><br>
       <p>Gözlem gücü yüksek, düşündüren, insanı dönüp bakmaya iten bir şiir.</p>
-      <!-- İstersen sevdiğin dizeyi buraya kendin ekleyebilirsin: <p class="quote">...</p> -->
     </div>
   </div>
 </section>
@@ -355,6 +359,8 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <h2 class="title" data-en="Music & Guitar">Müzik & Gitar</h2>
   <p class="sub">Kendimle baş başa kaldığım oda 🎸</p>
   <div class="card music reveal">
+    <img class="manco" src="images/baris-manco.jpg" alt="Barış Manço" onerror="this.remove()">
+    <div class="mancocap">En sevdiğim sanatçı: Barış Manço</div>
     <div class="vinyl"><span>🎵</span></div>
     <div class="headline">Teller titrer, zihin dinlenir.</div><br>
     <p>Gitar benim için hem sakinleşme hem kendime dönme zamanı. Dinlerken ise Barış Manço'nun dünyasındayım; özellikle <b>Kol Düğmeleri</b> başka bir yerde duruyor.</p><br>
@@ -367,8 +373,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <h2 class="title" data-en="Theatre & Screen">Tiyatro Köşem</h2>
   <p class="sub">Perde açılınca dünya değişir 🎭</p>
   <div class="theatre card reveal">
-    <div class="poster"><span>🎭<br>TOZ</span></div>
-    <!-- Toz fotoğraflarını eklemek istediğinde yukarıdaki .poster içine <img src="images/toz-afis.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> ekleyebilirsin -->
+    <div class="poster"><span>🎭<br>TOZ</span><img id="tozafis" src="images/toz-afis.jpg" alt="Toz tiyatro afişi" onerror="this.remove()"></div>
     <div>
       <div class="badge">Zerrin Tekindor</div>
       <h3 style="margin:8px 0">Toz</h3>
@@ -385,6 +390,28 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   </div>
 </section>
 
+<!-- PHOTOS -->
+<section id="foto">
+  <h2 class="title" data-en="Photography & Travel Notes">Fotoğraf & Gezi Defterim</h2>
+  <p class="sub">Elimden geldiğince güzel kareler 📸</p>
+  <div class="card reveal">
+    <div class="headline">Bir kare, bazen bir hikâyenin tamamı.</div>
+    <p style="margin-top:10px">Fotoğraf çekmeyi seviyorum; ayrıntıları fark etmek, bir anı durdurmak bana iyi geliyor. Bunlar da gezdiğim iki güzel durak. Büyütmek için bir kareye dokun.</p>
+  </div>
+  <br>
+  <div class="card reveal">
+    <h3>🎸 Barış Manço Evi</h3>
+    <p style="color:var(--muted)">Artık bir müze olarak yaşıyor.</p>
+    <div class="gal" id="g-manco"></div>
+  </div>
+  <br>
+  <div class="card reveal">
+    <h3>🏛️ Beylerbeyi Sarayı</h3>
+    <p style="color:var(--muted)">Boğaz kıyısında zarif bir saray.</p>
+    <div class="gal" id="g-beylerbeyi"></div>
+  </div>
+</section>
+
 <!-- TEA -->
 <section id="tea">
   <h2 class="title" data-en="Tea Time">Çay Saati</h2>
@@ -394,16 +421,17 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
       <div class="steam"><i></i><i></i><i></i></div>
       <div class="glass"><div class="liquid"></div></div>
       <div class="saucer"></div>
-      <div class="sugar">🧊</div>
       <div class="status" id="status">Çaydanlık hazır...</div>
       <button class="btn alt" id="brewbtn" type="button">☕ Çayı demle</button>
     </div>
     <div>
-      <div class="headline">Çay demlenirken zaman yavaşlar.</div><br>
-      <p>Benim için çay bir içecekten çok bir huzur ayini. Demlenişini izlemek bile içimi yatıştırır; "bir çay içelim, her şey yoluna girer" duygusunun adıdır.</p><br>
-      <p>Günün en sevdiğim saati, ailemle çay etrafında toplandığımız an. O anların çok olmadığını biliyorum; belki de bu yüzden şimdiden özlüyorum, bu yüzden her bardağın kıymetini bilmek istiyorum.</p>
+      <div class="headline">Çay bir içecekten fazlası: bir huzur ayini.</div><br>
+      <p>Demlenişini izlemek bile içimi yatıştırır. Çay, bana her zaman aynı şeyi fısıldar: "Bir çay içelim, toparlarız."</p><br>
+      <div class="clock">🕘 Akşam dokuz</div>
+      <div class="headline" style="font-size:1.4rem">Günün en yumuşak saati.</div><br>
+      <p>Akşamın dokuzunda ailece çayın etrafında toplanırız; tek bir sofra, tek bir sıcaklık. Böyle anların çok olmayacağını biliyorum, belki bu yüzden şimdiden özlüyorum ve her bardağın kıymetini bilmek istiyorum.</p>
       <br>
-      <span class="badge">🫖 demlenmesini izlemek</span><span class="badge">👨‍👩‍👧 aile sofrası</span><span class="badge">🌿 içi rahatlatan sıcaklık</span>
+      <span class="badge">🫖 demlenişi izlemek</span><span class="badge">👨‍👩‍👧 aile sofrası</span><span class="badge">🌿 içi toparlayan sıcaklık</span>
     </div>
   </div>
 </section>
@@ -422,14 +450,22 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <div class="card contact reveal">
     <a class="mail" href="mailto:gulsahsevil085@gmail.com">📧 gulsahsevil085@gmail.com</a>
     <a class="mail" href="mailto:050325016@std.izu.edu.tr">🎓 050325016@std.izu.edu.tr (öğrenci maili)</a>
-    <!-- BURAYI DEĞİŞTİR: KULLANICI_ADIN yerine GitHub kullanıcı adını yaz -->
-    <a class="mail" target="_blank" rel="noopener" href="https://github.com/KULLANICI_ADIN">💻 GitHub profilim</a>
+    <a class="mail" target="_blank" rel="noopener" href="https://github.com/gulsahsevil">💻 GitHub profilim</a>
     <br><button class="btn alt noprint" onclick="window.print()">📄 CV'mi PDF olarak kaydet</button>
   </div>
 </section>
 
 <footer>© 2026 Gülşah Sevil · Önce kendi içimde açmalı çiçekler 🌷</footer>
 <button id="top" onclick="scrollTo({top:0})">↑</button>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <span class="lbx" id="lbx">×</span>
+  <button class="lbn" id="lbp" type="button">‹</button>
+  <img id="lbimg" alt="">
+  <button class="lbn" id="lbnx" type="button">›</button>
+  <p id="lbcap"></p>
+</div>
 
 <script>
 /* Tema */
@@ -486,7 +522,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(b&&!b.dataset.done){b.dataset.done=1;let n=0,t=+b.dataset.n;const s=setInterval(()=>{b.textContent=++n;if(n>=t)clearInterval(s)},900/t)}
     if(e.target.id==='teacard'&&!e.target.dataset.done){e.target.dataset.done=1;setTimeout(brew,600)}
   }
-}),{threshold:.2});
+}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 /* Okuma çubuğu & yukarı butonu */
@@ -513,10 +549,44 @@ sh.querySelectorAll('.spine').forEach(s=>{
   s.onmouseenter=show;s.onfocus=show;s.onclick=show;
 });
 
+/* Fotoğraf galerisi + büyütme */
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
+let lbList=[],lbIdx=0;
+function lbShow(){const im=lbList[lbIdx];lbimg.src=im.src;lbcap.textContent=im.alt+'  ('+(lbIdx+1)+'/'+lbList.length+')'}
+function lbOpen(list,i){lbList=list;lbIdx=i;lbShow();lb.classList.add('open')}
+function lbClose(){lb.classList.remove('open')}
+function lbMove(d){if(!lbList.length)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;lbShow()}
+document.getElementById('lbx').onclick=lbClose;
+document.getElementById('lbp').onclick=e=>{e.stopPropagation();lbMove(-1)};
+document.getElementById('lbnx').onclick=e=>{e.stopPropagation();lbMove(1)};
+lb.onclick=e=>{if(e.target===lb)lbClose()};
+addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')lbClose();
+  if(e.key==='ArrowLeft')lbMove(-1);
+  if(e.key==='ArrowRight')lbMove(1);
+});
+function buildGallery(boxId,prefix,count,label){
+  const box=document.getElementById(boxId);
+  for(let i=1;i<=count;i++){
+    const wrap=document.createElement('div');wrap.className='ph';
+    const im=document.createElement('img');
+    im.src='images/'+prefix+i+'.jpg';im.alt=label+' '+i;im.loading='lazy';
+    im.onerror=()=>wrap.remove();
+    wrap.appendChild(im);
+    wrap.onclick=()=>{const all=Array.from(box.querySelectorAll('img'));lbOpen(all,all.indexOf(im))};
+    box.appendChild(wrap);
+  }
+}
+buildGallery('g-manco','baris-manco-evi',6,'Barış Manço Evi');
+buildGallery('g-beylerbeyi','beylerbeyi-sarayi',9,'Beylerbeyi Sarayı');
+const toz=document.getElementById('tozafis');
+if(toz){toz.onclick=()=>lbOpen([toz],0)}
+
 /* Quiz */
 const qs=[
  {q:"Gülşah hangi şehirde doğdu?",o:["Ankara","İstanbul","Bursa"],a:1},
- {q:"Gülşah için çay nedir?",o:["Sadece bir içecek","Huzurun simgesi","Kahvaltı süsü"],a:1},
+ {q:"Gülşah için akşam saat 9 neyin saati?",o:["Çay saati","Spor saati","Ders saati"],a:0},
  {q:"En sevdiği şarkıcı kim?",o:["Barış Manço","Tarkan","Sezen Aksu"],a:0},
  {q:"En sevdiği şarkı hangisi?",o:["Gesi Bağları","Dönence","Kol Düğmeleri"],a:2},
  {q:"En son izleyip bayıldığı tiyatro hangisi?",o:["Toz","Hamlet","Dorian Gray"],a:0},
