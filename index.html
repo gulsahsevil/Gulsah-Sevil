@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gülşah Sevil | Kişisel Site</title>
-<meta name="description" content="Gülşah Sevil – İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet öğrencisi. Kitaplar, şiir, müzik, tiyatro ve hayata dair küçük bir dünya.">
+<meta name="description" content="Gülşah Sevil – İZÜ Sosyal Hizmet öğrencisi. Kitaplar, şiir, müzik, tiyatro, çay ve hayata dair küçük bir dünya.">
 <meta property="og:title" content="Gülşah Sevil">
 <meta property="og:description" content="Önce kendi içimde açmalı çiçekler. 🌷">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
@@ -41,6 +41,8 @@ section{padding:90px 6vw;max-width:1200px;margin:auto}
 .btn{display:inline-block;padding:13px 28px;border-radius:50px;border:none;cursor:pointer;font:500 1rem 'Poppins';text-decoration:none;color:#fff;background:var(--grad);box-shadow:var(--shadow);transition:.3s}
 .btn:hover{transform:translateY(-3px) scale(1.05)}
 .btn.alt{background:linear-gradient(135deg,var(--coral),var(--sun))}
+.headline{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;line-height:1.3;background:linear-gradient(90deg,var(--t),var(--vio),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{display:inline-block;background:#14b8a622;border:1px solid var(--t);padding:4px 14px;border-radius:30px;font-size:.85rem;margin:4px 4px 4px 0}
 
 /* NAV */
 nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 4vw;background:var(--card);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -50,7 +52,7 @@ nav ul a{text-decoration:none;font-size:.85rem;padding:6px 12px;border-radius:20
 nav ul a:hover{background:var(--t);color:#fff}
 .tools button{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem;margin-left:6px;color:var(--txt)}
 #menu{display:none}
-@media(max-width:980px){
+@media(max-width:1020px){
   nav ul{position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:14px;display:none;border-bottom:1px solid var(--line)}
   nav ul.open{display:flex}#menu{display:inline-block}
 }
@@ -72,10 +74,17 @@ nav ul a:hover{background:var(--t);color:#fff}
 /* ABOUT */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 @media(max-width:800px){.about{grid-template-columns:1fr}}
-.badge{display:inline-block;background:#14b8a622;border:1px solid var(--t);padding:4px 14px;border-radius:30px;font-size:.85rem;margin:4px 4px 4px 0}
-.values .ico{font-size:2.4rem}
 .words .card{text-align:center}
 .words .num{font-family:'Caveat';font-size:2rem;color:var(--coral)}
+.values .ico{font-size:2.4rem}
+
+/* MANIFESTO */
+.manifesto{display:grid;gap:14px}
+.manifesto div{padding:16px 22px;border-radius:18px;border-left:6px solid var(--t);background:var(--card);font-family:'Playfair Display',serif;font-size:1.15rem;transition:.3s}
+.manifesto div:nth-child(2){border-color:var(--coral)}
+.manifesto div:nth-child(3){border-color:var(--vio)}
+.manifesto div:nth-child(4){border-color:var(--sun)}
+.manifesto div:hover{transform:translateX(10px)}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
@@ -89,19 +98,27 @@ nav ul a:hover{background:var(--t);color:#fff}
 .tl::before{content:attr(data-e);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--card);border:3px solid var(--t);display:grid;place-items:center;font-size:1.2rem}
 .tl small{color:var(--coral);font-weight:600}
 
-/* BOOKS */
-.shelf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.book{padding:8px 16px;border-radius:12px;color:#fff;font-size:.88rem;cursor:default;transition:.3s;box-shadow:0 4px 10px #0003}
-.book:hover{transform:translateY(-6px) rotate(-3deg)}
+/* BOOK SHELF ANIMATION */
+.shelfwrap{margin-top:26px;padding:30px 16px 0;border-radius:18px;background:linear-gradient(#0000,#14b8a615)}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:5px;flex-wrap:wrap;border-bottom:14px solid #8b5a2b;border-radius:0 0 8px 8px;box-shadow:0 14px 0 -4px #5b3a1a55;min-height:200px;padding:0 10px}
+.spine{writing-mode:vertical-rl;text-orientation:mixed;height:var(--h);min-width:46px;padding:12px 8px;border-radius:6px 6px 2px 2px;color:#fff;font:600 .82rem 'Poppins';letter-spacing:.5px;cursor:pointer;box-shadow:inset -4px 0 0 #0003,inset 3px 0 0 #fff3,0 4px 8px #0003;transform-origin:bottom center;transition:transform .35s,box-shadow .35s;position:relative;text-align:center;border:none}
+.spine::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:#ffffff66}
+.spine:hover,.spine:focus{transform:translateY(-22px) rotate(-5deg);box-shadow:0 14px 18px #0005,inset -4px 0 0 #0003}
+.reveal.show .spine{animation:drop .9s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes drop{from{opacity:0;transform:translateY(-220px) rotate(-35deg)}}
+.reading{margin-top:22px;text-align:center}
 .now{border:2px dashed var(--coral);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 10px #ff6b8b22}}
+#bookinfo{text-align:center;min-height:2em;margin-top:14px;font-style:italic;color:var(--muted)}
 
 /* POEMS */
 .poems{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media(max-width:800px){.poems{grid-template-columns:1fr}}
-.poemcard{text-align:center;position:relative;overflow:hidden}
-.poemcard .big{font-size:3rem}
-.poemcard h3{margin:8px 0}
+.poemcard{text-align:center}
+.poemcard .big{font-size:3rem;display:inline-block;animation:sail 5s ease-in-out infinite}
+.poemcard.sis .big{animation:fog 6s ease-in-out infinite}
+@keyframes sail{50%{transform:translateX(18px) rotate(6deg)}}
+@keyframes fog{50%{opacity:.35;filter:blur(3px)}}
 .poemcard .by{color:var(--coral);font-weight:600}
 .poemcard.gemi{background:linear-gradient(160deg,#06b6d422,#8b5cf622)}
 .poemcard.sis{background:linear-gradient(160deg,#94a3b822,#14b8a622)}
@@ -115,8 +132,33 @@ nav ul a:hover{background:var(--t);color:#fff}
 /* THEATRE */
 .theatre{display:grid;grid-template-columns:1fr 1.3fr;gap:26px;align-items:center}
 @media(max-width:800px){.theatre{grid-template-columns:1fr}}
-.poster{aspect-ratio:3/4;border-radius:20px;background:linear-gradient(160deg,#3b0764,#be185d,#f59e0b);display:grid;place-items:center;text-align:center;color:#fff;font-family:'Playfair Display';font-size:2rem}
+.poster{aspect-ratio:3/4;border-radius:20px;background:linear-gradient(160deg,#3b0764,#be185d,#f59e0b);display:grid;place-items:center;text-align:center;color:#fff;font-family:'Playfair Display';font-size:2rem;position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#ffffff55,transparent 60%);animation:spot 4s ease-in-out infinite alternate}
+@keyframes spot{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+.poster span{position:relative}
 blockquote{border-left:4px solid var(--t);padding-left:16px;font-style:italic;margin-top:14px}
+
+/* TEA */
+.tea{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:linear-gradient(135deg,#fef3c722,#ff6b8b11,#14b8a622)}
+@media(max-width:800px){.tea{grid-template-columns:1fr}}
+.stage{text-align:center;position:relative;padding-top:70px}
+.steam{position:absolute;top:0;left:50%;width:120px;margin-left:-60px;height:80px;opacity:0;transition:opacity 1.2s}
+.stage.hot .steam{opacity:1}
+.steam i{position:absolute;bottom:0;width:10px;height:50px;border-radius:50%;background:linear-gradient(#fff0,#ffffffaa);filter:blur(5px);animation:rise 3s infinite ease-in}
+.steam i:nth-child(1){left:25px;animation-delay:0s}
+.steam i:nth-child(2){left:55px;animation-delay:1s}
+.steam i:nth-child(3){left:85px;animation-delay:2s}
+@keyframes rise{0%{transform:translateY(20px) scaleX(1);opacity:0}30%{opacity:.9}100%{transform:translateY(-50px) scaleX(2.2) translateX(10px);opacity:0}}
+.glass{width:110px;height:128px;margin:auto;position:relative;border:3px solid #ffffffcc;border-top:none;border-radius:6px 6px 52px 52px/6px 6px 62px 62px;overflow:hidden;background:#ffffff33;box-shadow:inset 0 0 14px #ffffff88,0 8px 20px #0003}
+.liquid{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(#f59e0b,#b45309);transition:height 4s ease,background 5s ease}
+.stage.brewing .liquid{height:78%;background:linear-gradient(#d97706,#7f1d1d)}
+.glass::after{content:"";position:absolute;top:8px;left:12px;width:10px;height:60%;background:#ffffff88;border-radius:10px;filter:blur(1px)}
+.saucer{width:170px;height:20px;margin:-6px auto 0;border-radius:50%;background:linear-gradient(#fff,#fca5a5);box-shadow:0 8px 14px #0004;border:2px solid #f87171}
+.sugar{position:absolute;right:10%;bottom:18px;font-size:1.4rem}
+.status{margin-top:16px;font-family:'Caveat';font-size:1.6rem;color:var(--coral);min-height:1.6em}
+.teapot{font-size:2.4rem;display:inline-block}
+.stage.brewing .teapot{animation:pour 2s ease-in-out}
+@keyframes pour{50%{transform:rotate(-25deg) translateY(-6px)}}
 
 /* QUIZ */
 .quiz{max-width:640px;margin:auto;text-align:center}
@@ -135,7 +177,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 
 /* PRINT = CV */
 @media print{
-  nav,#top,canvas,#progress,.cta,.scroll,#quiz,#music,.noprint,footer{display:none!important}
+  nav,#top,canvas,#progress,.cta,.scroll,#quiz,#music,#tea,#poems,.noprint,footer{display:none!important}
   body{background:#fff;color:#000}
   .reveal{opacity:1!important;transform:none!important}
   section{padding:20px 0;page-break-inside:avoid}
@@ -157,7 +199,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <li><a href="#poems" data-en="Poetry">Şiir</a></li>
     <li><a href="#music" data-en="Music">Müzik</a></li>
     <li><a href="#theatre" data-en="Theatre">Tiyatro</a></li>
-    <li><a href="#timeline" data-en="Journey">Yolculuk</a></li>
+    <li><a href="#tea" data-en="Tea">Çay</a></li>
     <li><a href="#quiz" data-en="Quiz">Quiz</a></li>
     <li><a href="#contact" data-en="Contact">İletişim</a></li>
   </ul>
@@ -189,32 +231,28 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 <!-- ABOUT -->
 <section id="about">
   <h2 class="title" data-en="About Me">Hakkımda</h2>
-  <p class="sub" data-en="A little world, told in my own words">Kendi cümlelerimle küçük bir dünya</p>
+  <p class="sub" data-en="A little world, told in my own words">Küçük bir dünyanın kısa hikâyesi</p>
   <div class="about">
     <div class="card reveal">
-      <h3>👋 Ben kimim?</h3><br>
-      <p>Ben Gülşah Sevil. 17 Nisan 2008'de İstanbul'da doğdum. İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü ikinci sınıf öğrencisiyim.</p><br>
-      <p>Kendimi tanıma, keşfetme ve geliştirme yolculuğunda insanı, insan ilişkilerini ve hayatın farklı yönlerini anlamaya özel bir ilgi duyuyorum. Öğrenmeye, gözlemlemeye ve yeni deneyimler kazanmaya açık biriyim.</p><br>
-      <p>Benim için gelişim, yalnızca akademik bilgiler edinmekten ibaret değil. Farklı dünyaları tanımak, yeni şeyler deneyimlemek, okumak, sorgulamak ve her deneyimden kendime bir şeyler katabilmek de bu yolculuğun önemli bir parçası.</p><br>
-      <p>Hayata yalnızca yapılması gerekenler üzerinden değil, keşfedilmeyi bekleyen güzellikler üzerinden de bakmayı seviyorum.</p>
+      <h3>👋 Ben Gülşah</h3><br>
+      <div class="headline">İnsanı anlamaya meraklı bir gezgin.</div><br>
+      <p>17 Nisan 2008'de İstanbul'da doğdum; bugün İZÜ Sosyal Hizmet'in ikinci sınıfındayım. İnsanı, insan ilişkilerini ve hayatın saklı güzelliklerini keşfetmeyi seviyorum. Her yeni deneyimden kendime küçük bir parça katarak büyüyorum.</p>
     </div>
     <div class="card reveal">
-      <h3>🚪 Sosyal hizmete giden yol</h3><br>
-      <p>Sosyal hizmet, başlangıçta kendimi içinde göreceğimi düşündüğüm bir alan değildi. Ancak zamanla kendime ne istediğimi sorduğumda, cevabın insanlara iyi gelebilmekte saklı olduğunu fark ettim.</p><br>
-      <p>Bir insanın hayatına küçük de olsa olumlu bir katkıda bulunabilmek, anlaşılmasına, desteklenmesine ve kendini daha güçlü hissetmesine yardımcı olabilmek benim için anlamlı bir amaçtı. Üstelik bunun yalnızca başkalarına değil, bana da iyi geleceğine inanıyordum.</p><br>
-      <p>Sosyal hizmet, hayatımda beklemediğim bir kapının açılması gibiydi. Zamanla bu bölümün hem topluma hem de kendi kişisel gelişimime katkı sunabileceğim bir alan olduğunu gördüm.</p><br>
-      <p>Bugün bu yolculuğun başında, insanı anlamanın, dinlemenin ve gerektiğinde yanında olabilmenin kıymetini öğrenmeye devam ediyorum. İleride mesleğimi en iyi şekilde yapabilen, bilgisini duyarlılıkla birleştiren ve dokunduğu hayatlarda olumlu izler bırakabilen bir sosyal hizmet uzmanı olmak istiyorum.</p>
+      <h3>🚪 Beklenmedik bir kapı</h3><br>
+      <div class="headline">Sosyal hizmet beni buldu.</div><br>
+      <p>Aklımda hiç olmayan bir kapıydı; açıldığında aradığım cevabı içeride buldum: insanlara iyi gelmek. Anlamak, dinlemek, gerektiğinde yanında durmak... Bilgisini şefkatle birleştiren bir uzman olmak istiyorum.</p>
     </div>
   </div>
   <br>
   <div class="card reveal" style="text-align:center">
-    <h3 data-en="Words that describe me">Beni anlatan kelimeler</h3><br>
+    <h3 data-en="Words that describe me">Beni anlatan beş kelime</h3><br>
     <div class="grid words">
-      <div class="card"><div class="num">01</div><b>🔍 Gözlemci</b><p>Ayrıntıları fark etmeyi ve insanları anlamayı severim.</p></div>
-      <div class="card"><div class="num">02</div><b>🧭 Meraklı</b><p>Yeni bilgiler ve farklı dünyalar ilgimi çeker.</p></div>
-      <div class="card"><div class="num">03</div><b>🎒 Deneyime açık</b><p>Hayatı keşfetmek ve yeni şeyler denemek isterim.</p></div>
-      <div class="card"><div class="num">04</div><b>☁️ Hayalperest</b><p>Güçlü bir hayal gücüne ve pek çok meraka sahibim.</p></div>
-      <div class="card"><div class="num">05</div><b>⚡ Sabırsız</b><p>Bazen bir şeyleri hemen yaşamak ve keşfetmek isterim.</p></div>
+      <div class="card"><div class="num">01</div><b>🔍 Gözlemci</b><p>Ayrıntılarda saklı hikâyeleri görürüm.</p></div>
+      <div class="card"><div class="num">02</div><b>🧭 Meraklı</b><p>Her yeni dünya bir davettir.</p></div>
+      <div class="card"><div class="num">03</div><b>🎒 Deneyime açık</b><p>Denemeden bilmek olmaz.</p></div>
+      <div class="card"><div class="num">04</div><b>☁️ Hayalperest</b><p>Bulutlardan bile hikâye çıkarırım.</p></div>
+      <div class="card"><div class="num">05</div><b>⚡ Sabırsız</b><p>Güzel olan ne varsa hemen yaşamak isterim.</p></div>
     </div>
   </div>
 </section>
@@ -222,36 +260,34 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 <!-- STATS -->
 <section id="stats" style="padding-top:20px">
   <div class="stats">
-    <div class="card stat reveal"><b data-n="17">0</b>okuduğum eser (listemde)</div>
+    <div class="card stat reveal"><b data-n="17">0</b>kitapla yolculuk</div>
     <div class="card stat reveal"><b data-n="2">0</b>devam eden kurs</div>
-    <div class="card stat reveal"><b data-n="2">0</b>çok sevdiğim şiir</div>
-    <div class="card stat reveal"><b data-n="1">0</b>favori tiyatro: Toz</div>
+    <div class="card stat reveal"><b data-n="2">0</b>sevdiğim şiir</div>
+    <div class="card stat reveal"><b data-n="1">0</b>unutulmaz oyun: Toz</div>
   </div>
 </section>
 
 <!-- VALUES -->
 <section id="values">
-  <h2 class="title" data-en="My Values">Değerlerim & Bakış Açım</h2>
-  <p class="sub">İnanç, dürüstlük, merhamet ve saygı</p>
+  <h2 class="title" data-en="My Values">Değerlerim</h2>
+  <p class="sub">Dört kelimeyle yön duygum</p>
   <div class="grid values">
-    <div class="card reveal"><div class="ico">🕊️</div><h3>İnanç</h3><p>Hayata bakışımı ve kararlarımı şekillendiren en önemli değerlerden biri.</p></div>
-    <div class="card reveal"><div class="ico">💎</div><h3>Dürüstlük</h3><p>İnsan ilişkilerinin temelini oluşturduğuna inanıyorum.</p></div>
-    <div class="card reveal"><div class="ico">💗</div><h3>Merhamet</h3><p>İnsanı insan yapan en kıymetli özelliklerden biri.</p></div>
-    <div class="card reveal"><div class="ico">🤝</div><h3>Saygı</h3><p>Farklılıklarımız ne olursa olsun her insanın hak ettiği temel bir değer.</p></div>
-  </div>
-  <br>
-  <div class="card reveal">
-    <p>İyiliğin karşılıksız da olsa anlamını koruduğunu düşünüyorum. İnsanlara iyi davranmanın, doğru olanı yapmanın ve vicdanıyla huzurlu olabilmenin kendi başına bir değer taşıdığına inanıyorum.</p>
+    <div class="card reveal"><div class="ico">🕊️</div><h3>İnanç</h3><p>Kararlarımın sessiz pusulası.</p></div>
+    <div class="card reveal"><div class="ico">💎</div><h3>Dürüstlük</h3><p>Her ilişkinin sağlam zemini.</p></div>
+    <div class="card reveal"><div class="ico">💗</div><h3>Merhamet</h3><p>İnsanı insan yapan en kıymetli ışık.</p></div>
+    <div class="card reveal"><div class="ico">🤝</div><h3>Saygı</h3><p>Farklılıklarımızın ortak dili.</p></div>
   </div>
   <br>
   <div class="card reveal">
     <h3>🌿 Kişisel manifestom</h3><br>
-    <p>Benim için hayattaki en önemli şeylerden biri iç huzuru. İnsanın kendiyle barışık olmasını, vicdanıyla rahat edebilmesini ve hayatını kendi değerleri doğrultusunda yaşayabilmesini çok kıymetli buluyorum.</p><br>
-    <p>İyiliğin, dürüstlüğün ve doğru davranmanın her zaman bir anlamı olduğuna inanıyorum. Yapılan iyiliğin mutlaka bir karşılığı olacağına değil, iyiliğin kendisinin zaten değerli olduğuna inanıyorum.</p><br>
-    <p>Hayata bakışımda bugün ile gelecek arasında bir denge kurmak önemli bir yer tutuyor. Geleceğimi inşa ederken bugünü kaçırmak istemediğim gibi, bugünü yaşarken yarını da düşünmeden hareket etmek istemiyorum.</p><br>
-    <p>Hayatın kısa olduğunun farkında olarak ertelememeye, yeni deneyimlere açık olmaya ve kendime ait hayalleri gerçekleştirmeye çalışıyorum.</p><br>
-    <p>Elbette insan hata yapabilir, pişmanlıklar yaşayabilir. Ancak geriye dönüp baktığımda, yapmaya cesaret edemediklerimden çok, yaşadığım ve öğrendiğim şeyleri hatırlamak isterim. Başkalarının beklentilerinden ziyade kendi değerlerimi, isteklerimi ve hayallerimi de önemseyerek yaşamak istiyorum.</p><br>
-    <p><b>Kısacası, yalnızca bir hayat sürmek değil, yaşadığım hayatın gerçekten bana ait olduğunu hissedebilmek istiyorum.</b></p>
+    <div class="manifesto">
+      <div>İyilik karşılık beklemez; kendi başına değerlidir.</div>
+      <div>Yarını kurarken bugünü kaçırmamak.</div>
+      <div>Geriye bakınca "keşke" değil, "iyi ki" diyebilmek.</div>
+      <div>İç huzuru: kendiyle ve vicdanıyla barışık yaşamak.</div>
+    </div>
+    <br>
+    <p class="headline" style="text-align:center">Sadece yaşamak değil, bana ait bir hayat yaşamak.</p>
   </div>
 </section>
 
@@ -260,50 +296,56 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <h2 class="title" data-en="Education & Growth">Eğitim & Gelişim</h2>
   <p class="sub">Öğrenmek bitmeyen bir yolculuk</p>
   <div class="grid">
-    <div class="card reveal"><h3>🎓 İSZÜ</h3><p><b>İstanbul Sabahattin Zaim Üniversitesi</b><br>Sosyal Hizmet Bölümü, 2. sınıf (lisans)</p><br><p>Üniversite hayatımı yalnızca akademik bilgi edinmek için değil, mesleki ve kişisel açıdan kendimi geliştirmek için de bir fırsat olarak görüyorum.</p></div>
-    <div class="card reveal"><h3>🏫 Lise</h3><p><b>Halil Bekmezci Anadolu Lisesi</b></p></div>
-    <div class="card reveal"><h3>🇬🇧 İngilizce</h3><p>İngilizce eğitimime devam ediyorum. Özellikle konuşma becerimi geliştirmeyi ve ilerleyen dönemlerde daha iyi iletişim kurabilecek bir seviyeye ulaşmayı hedefliyorum.</p></div>
-    <div class="card reveal"><h3>🤟 Türk İşaret Dili</h3><p>Türk İşaret Dili öğreniyorum. Eğitimimi sürdürerek iletişim becerilerimi geliştirmek ve farklı iletişim biçimlerine yönelik farkındalığımı artırmak istiyorum.</p><br><span class="badge">⏳ Sertifika sürecine hazırlanıyorum</span></div>
+    <div class="card reveal"><h3>🎓 İZÜ</h3><b>İstanbul Sabahattin Zaim Üniversitesi</b><p>Sosyal Hizmet · 2. sınıf</p><br><p>Burası benim için diploma kadar, kendimi geliştirdiğim bir atölye.</p></div>
+    <div class="card reveal"><h3>🏫 Lise</h3><b>Halil Bekmezci Anadolu Lisesi</b></div>
+    <div class="card reveal"><h3>🇬🇧 İngilizce</h3><p>Hedefim: konuşarak, akıcı ve cesurca iletişim kurmak.</p></div>
+    <div class="card reveal"><h3>🤟 Türk İşaret Dili</h3><p>İletişimin farklı yüzlerini öğreniyorum.</p><br><span class="badge">⏳ Sertifika sürecine hazırlanıyorum</span></div>
   </div>
   <br>
   <div class="card reveal">
     <h3>🎯 Hedeflerim</h3><br>
-    <p>Mesleki hedefim, sosyal hizmet alanında kendini sürekli geliştiren, mesleki bilgisini insanî değerlerle birleştiren ve sorumluluklarının bilincinde bir uzman olmak.</p><br>
-    <p>Eğitim hayatım boyunca farklı alanlarda deneyim kazanmayı, gönüllülük çalışmalarında yer almayı, yabancı dilimi geliştirmeyi ve uluslararası deneyimler edinmeyi istiyorum.</p><br>
-    <p>Ancak hedeflerim yalnızca mesleki başarılarla sınırlı değil. Kendim için de yaşamak, merak ettiğim yerleri görmek, yeni kültürler tanımak, okumak, üretmek ve hayallerimi ertelememek istiyorum. Kendimi tek bir alana veya tek bir tanıma sığdırmadan, hayat boyu öğrenmeye ve keşfetmeye devam edebilen biri olmayı hedefliyorum.</p>
+    <div class="grid">
+      <div><div class="headline">Nitelikli bir uzman</div><p>Bilgiyi insanî değerlerle buluşturan bir sosyal hizmetçi.</p></div>
+      <div><div class="headline">Gönüllülük</div><p>Dokunabildiğim her yerde bir iz bırakmak.</p></div>
+      <div><div class="headline">Geniş bir dünya</div><p>Dil, yolculuk ve uluslararası deneyimler.</p></div>
+      <div><div class="headline">Tek bir kalıba sığmamak</div><p>Hayat boyu okumak, üretmek, keşfetmek.</p></div>
+    </div>
   </div>
 </section>
 
 <!-- BOOKS -->
 <section id="books">
   <h2 class="title" data-en="Literature & Books">Edebiyat & Kitaplık</h2>
-  <p class="sub">Kitap okumak hayatımda özel bir yere sahip 📚</p>
+  <p class="sub">Sayfalar arasında kendi evim 📚</p>
   <div class="card reveal">
-    <p>Özellikle Rus klasiklerine duyduğum ilgi, zamanla benim için bir alışkanlığın ötesine geçerek aşina olduğum, kendimi rahat hissettiğim bir dünyaya dönüştü. Dostoyevski ve Tolstoy'un eserlerinde insanın iç dünyasını, çelişkilerini ve yaşamın karmaşıklığını keşfetmeyi seviyorum.</p><br>
-    <p>Dostoyevski ile edebiyat yolculuğuma <i>İnsancıklar</i> ile başladım. Ardından <i>Suç ve Ceza</i>, <i>Beyaz Geceler</i> ve <i>Kumarbaz</i> gibi eserlerini okudum. Tolstoy'un <i>Anna Karenina</i> romanı da okuduklarım arasında.</p><br>
-    <p>Rus klasikleri dışında da farklı dönemlerden ve yazarlardan eserler okumayı seviyorum. Zülfü Livaneli'nin <i>Serenad</i>'ı benim için oldukça dokunaklı bir eser oldu. Okuduğum kitapların bana yalnızca yeni hikâyeler sunmasını değil, farklı hayatları ve bakış açılarını tanıtmasını da önemsiyorum.</p>
-    <div class="shelf" id="shelf"></div>
-    <br>
-    <p style="text-align:center"><span class="badge now">📖 Şu sıralar okuduğum: Karamazov Kardeşler</span></p>
+    <div class="headline" style="text-align:center">Rus klasikleri: en tanıdık, en derin yurt.</div><br>
+    <p style="text-align:center">Dostoyevski'nin <i>İnsancıklar</i>'ıyla açılan kapı, bugün <i>Karamazov Kardeşler</i>'e uzandı. Tolstoy'un <i>Anna Karenina</i>'sı da bu yolda yoldaşım oldu. İnsanın iç dünyasındaki çelişkiler beni en çok çeken yer.</p>
+    <div class="shelfwrap"><div class="shelf" id="shelf"></div></div>
+    <div id="bookinfo">Bir kitabın üstüne gel, rafta başını kaldırsın 📖</div>
+    <div class="reading"><span class="badge now">📖 Şu an elimde: Karamazov Kardeşler</span></div>
   </div>
 </section>
 
 <!-- POEMS -->
 <section id="poems">
-  <h2 class="title" data-en="Poetry">Şiir Sevgim</h2>
+  <h2 class="title" data-en="Poetry">Şiir</h2>
   <p class="sub">Kelimelerin en sessiz, en derin hâli 🪶</p>
   <div class="poems">
     <div class="card poemcard gemi reveal">
       <div class="big">⛵</div>
       <h3>Sessiz Gemi</h3>
       <div class="by">Yahya Kemal Beyatlı</div><br>
-      <p>Yahya Kemal Beyatlı'nın Sessiz Gemi şiirini çok severim.</p>
+      <div class="headline">Uzaklaşan bir geminin ardında kalan sessizlik.</div><br>
+      <p>Veda, hüzün ve zamanın akışı; hepsi tek bir sahnede.</p>
+      <!-- İstersen sevdiğin dizeyi buraya kendin ekleyebilirsin: <p class="quote">...</p> -->
     </div>
     <div class="card poemcard sis reveal">
       <div class="big">🌫️</div>
       <h3>Sis</h3>
       <div class="by">Tevfik Fikret</div><br>
-      <p>Tevfik Fikret'in Sis şiirini çok severim.</p>
+      <div class="headline">Üzerine çöken puslu bir havada derin bir sorgulama.</div><br>
+      <p>Gözlem gücü yüksek, düşündüren, insanı dönüp bakmaya iten bir şiir.</p>
+      <!-- İstersen sevdiğin dizeyi buraya kendin ekleyebilirsin: <p class="quote">...</p> -->
     </div>
   </div>
 </section>
@@ -311,63 +353,58 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 <!-- MUSIC -->
 <section id="music">
   <h2 class="title" data-en="Music & Guitar">Müzik & Gitar</h2>
-  <p class="sub">Kendime ayırdığım özel zamanlar 🎸</p>
+  <p class="sub">Kendimle baş başa kaldığım oda 🎸</p>
   <div class="card music reveal">
     <div class="vinyl"><span>🎵</span></div>
-    <p>Gitar çalmak benim için kendime ayırdığım özel zamanlardan biri. Müzik aracılığıyla rahatlıyor, zihnimi dinlendiriyor ve kendimle baş başa kalabiliyorum.</p><br>
-    <p>Müzik dinlemeyi de çok seviyorum. Barış Manço en sevdiğim sanatçılardan biri. Özellikle <b>Kol Düğmeleri</b> benim için ayrı bir yere sahip.</p><br>
+    <div class="headline">Teller titrer, zihin dinlenir.</div><br>
+    <p>Gitar benim için hem sakinleşme hem kendime dönme zamanı. Dinlerken ise Barış Manço'nun dünyasındayım; özellikle <b>Kol Düğmeleri</b> başka bir yerde duruyor.</p><br>
     <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Bar%C4%B1%C5%9F+Man%C3%A7o+Kol+D%C3%BC%C4%9Fmeleri">▶ Kol Düğmeleri'ni dinle</a>
-    <br><br><p style="font-size:.9rem;color:var(--muted)">Aşk-ı Memnu'nun "Bir Günah Gibi" şarkısı da bana çok şey katan parçalardan. 🎶</p>
   </div>
 </section>
 
 <!-- THEATRE & SERIES -->
 <section id="theatre">
-  <h2 class="title" data-en="Theatre & Screen">Tiyatro Köşem & Ekran</h2>
-  <p class="sub">Sahnede ve ekranda hikâyeler 🎭</p>
+  <h2 class="title" data-en="Theatre & Screen">Tiyatro Köşem</h2>
+  <p class="sub">Perde açılınca dünya değişir 🎭</p>
   <div class="theatre card reveal">
     <div class="poster"><span>🎭<br>TOZ</span></div>
+    <!-- Toz fotoğraflarını eklemek istediğinde yukarıdaki .poster içine <img src="images/toz-afis.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"> ekleyebilirsin -->
     <div>
-      <h3>Zerrin Tekindor – Toz</h3><br>
-      <p>Tiyatroyu severim. En son gittiğim ve bayıldığım tiyatro Zerrin Tekindor'un Toz oyunu oldu. Mükemmel bir tiyatroydu, ağzım açık izledim. Tek kişilik dev kadro: bir kişi 7-8 karakteri canlandırdı.</p>
-      <blockquote>Tiyatrodan anladığım şey şuydu: İnsan kaçamıyor. İnsan doğduğu evin ona kattıklarından kaçamıyor. Aile evinde temelde yaşadığı şeylerle bir yerde illaki yüzleşiyor. Bunu çok çarpıcı bir şekilde anladım.</blockquote>
+      <div class="badge">Zerrin Tekindor</div>
+      <h3 style="margin:8px 0">Toz</h3>
+      <div class="headline">Tek kişilik dev kadro.</div><br>
+      <p>Tek sahne, yedi sekiz karakter ve açık kalan bir ağız. Bir oyuncunun bu kadar çok hayata dönüşebilmesi büyüleyiciydi.</p>
+      <blockquote>İnsan, doğduğu evin gölgesinden kaçamaz; er ya da geç yüzleşir.</blockquote>
     </div>
   </div>
   <br>
   <div class="card reveal">
-    <h3>📺 Sevdiğim diziler</h3><br>
+    <h3>📺 Ekranda sevdiklerim</h3><br>
     <span class="badge">The Walking Dead</span><span class="badge">Breaking Bad</span><span class="badge">Prison Break</span><span class="badge">Babam ve Oğlum</span><span class="badge">Aşk-ı Memnu 💫</span>
-    <br><br><p>Televizyon açıkken Aşk-ı Memnu'ya bakmadan geçemem; benim için ayrı bir yeri var.</p>
-  </div>
-  <br>
-  <div class="card reveal">
-    <h3>😊 Beni mutlu eden şeyler</h3><br>
-    <p>Gerçekten en çok gitar çalmak, kitap okumak, tiyatro izlemek ve Barış Manço dinlemek beni mutlu ediyor.</p>
+    <br><br><p>Televizyonda Aşk-ı Memnu'ya denk gelirsem, kumandayı bırakırım.</p>
   </div>
 </section>
 
-<!-- TIMELINE -->
-<section id="timeline">
-  <h2 class="title" data-en="My Journey">Yolculuğum</h2>
-  <p class="sub">Şimdiye kadar ve devamı...</p>
-  <div class="timeline">
-    <div class="tl reveal" data-e="🌱"><small>2008</small><h3>Doğum</h3><p>İstanbul'da dünyaya geldim.</p></div>
-    <div class="tl reveal" data-e="🏫"><small>Lise</small><h3>Halil Bekmezci Anadolu Lisesi</h3><p>Okuma ve keşfetme merakımın büyüdüğü yıllar.</p></div>
-    <div class="tl reveal" data-e="🎓"><small>2025</small><h3>Üniversite</h3><p>İstanbul Sabahattin Zaim Üniversitesi, Sosyal Hizmet.</p></div>
-    <div class="tl reveal" data-e="🤟"><small>Şimdi</small><h3>İşaret Dili & İngilizce</h3><p>İki kursa devam ediyorum; işaret dili sertifika sürecine hazırlanıyorum.</p></div>
-    <div class="tl reveal" data-e="🚀"><small>Hedef</small><h3>Sosyal hizmet uzmanı</h3><p>Dokunduğu hayatlarda olumlu izler bırakan biri olmak.</p></div>
-  </div>
-</section>
-
-<!-- FUTURE IDEAS -->
-<section id="soon">
-  <h2 class="title">Yakında Burada 🌟</h2>
-  <p class="sub">Bu site benimle birlikte büyüyecek</p>
-  <div class="grid">
-    <div class="card reveal">📓 <b>Kişisel gelişim günlüğü</b><br>Bir yıl önceki ve bugünkü ben.</div>
-    <div class="card reveal">🏅 <b>Dijital sertifika vitrini</b><br>Belgelerim tek yerde.</div>
-    <div class="card reveal">🤟 <b>İşaret dili farkındalık köşesi</b><br>Öğrendiklerimi paylaşacağım.</div>
-    <div class="card reveal">💻 <b>Proje vitrini</b><br>GitHub projelerim.</div>
+<!-- TEA -->
+<section id="tea">
+  <h2 class="title" data-en="Tea Time">Çay Saati</h2>
+  <p class="sub">Bir bardak çaydan fazlası ☕</p>
+  <div class="card tea reveal" id="teacard">
+    <div class="stage" id="stage">
+      <div class="steam"><i></i><i></i><i></i></div>
+      <div class="glass"><div class="liquid"></div></div>
+      <div class="saucer"></div>
+      <div class="sugar">🧊</div>
+      <div class="status" id="status">Çaydanlık hazır...</div>
+      <button class="btn alt" id="brewbtn" type="button">☕ Çayı demle</button>
+    </div>
+    <div>
+      <div class="headline">Çay demlenirken zaman yavaşlar.</div><br>
+      <p>Benim için çay bir içecekten çok bir huzur ayini. Demlenişini izlemek bile içimi yatıştırır; "bir çay içelim, her şey yoluna girer" duygusunun adıdır.</p><br>
+      <p>Günün en sevdiğim saati, ailemle çay etrafında toplandığımız an. O anların çok olmadığını biliyorum; belki de bu yüzden şimdiden özlüyorum, bu yüzden her bardağın kıymetini bilmek istiyorum.</p>
+      <br>
+      <span class="badge">🫖 demlenmesini izlemek</span><span class="badge">👨‍👩‍👧 aile sofrası</span><span class="badge">🌿 içi rahatlatan sıcaklık</span>
+    </div>
   </div>
 </section>
 
@@ -417,7 +454,7 @@ document.getElementById('lang').onclick=function(){
 };
 
 /* Yazan başlık */
-const lines=["Sosyal Hizmet Öğrencisi 🎓","Kitap Kurdu 📚","Amatör Gitarist 🎸","Tiyatro Sevdalısı 🎭","Gözlemci & Hayalperest ☁️"];
+const lines=["Sosyal Hizmet Öğrencisi 🎓","Kitap Kurdu 📚","Amatör Gitarist 🎸","Tiyatro Sevdalısı 🎭","Çay Tutkunu ☕","Gözlemci & Hayalperest ☁️"];
 let li=0,ci=0,del=false;const ty=document.getElementById('typing');
 (function tick(){
   const w=lines[li];ty.textContent=w.slice(0,ci);
@@ -427,13 +464,29 @@ let li=0,ci=0,del=false;const ty=document.getElementById('typing');
   else{del=false;li=(li+1)%lines.length;setTimeout(tick,300)}
 })();
 
-/* Belirme + sayaçlar */
+/* Çay animasyonu */
+const stage=document.getElementById('stage'),st=document.getElementById('status'),bb=document.getElementById('brewbtn');
+let brewTimers=[];
+function brew(){
+  brewTimers.forEach(clearTimeout);brewTimers=[];
+  stage.classList.remove('brewing','hot');
+  st.textContent='Çay demleniyor...';
+  void stage.offsetWidth;
+  stage.classList.add('brewing');
+  brewTimers.push(setTimeout(()=>{st.textContent='Rengi açılıyor...'},1800));
+  brewTimers.push(setTimeout(()=>{stage.classList.add('hot');st.textContent='Tavşan kanı, tam kıvamında ☕'},4200));
+  bb.textContent='🫖 Yeniden demle';
+}
+bb.onclick=brew;
+
+/* Belirme + sayaçlar + çay otomatik başlangıç */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){e.target.classList.add('show');
     const b=e.target.querySelector('[data-n]');
     if(b&&!b.dataset.done){b.dataset.done=1;let n=0,t=+b.dataset.n;const s=setInterval(()=>{b.textContent=++n;if(n>=t)clearInterval(s)},900/t)}
+    if(e.target.id==='teacard'&&!e.target.dataset.done){e.target.dataset.done=1;setTimeout(brew,600)}
   }
-}),{threshold:.15});
+}),{threshold:.2});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 /* Okuma çubuğu & yukarı butonu */
@@ -443,14 +496,27 @@ addEventListener('scroll',()=>{
   document.getElementById('top').style.display=h.scrollTop>500?'block':'none';
 });
 
-/* Kitaplık */
-const books=["İnsancıklar","Suç ve Ceza","Beyaz Geceler","Kumarbaz","Anna Karenina","Serenad","Kürk Mantolu Madonna","Kuyucaklı Yusuf","Martin Eden","Uçurtma Avcısı","Dönüşüm","Babaya Mektup","Hamlet","Romeo ve Juliet","Ezilenler","Gurur ve Önyargı","Dorian Gray'in Portresi"];
-const cols=["#14b8a6","#06b6d4","#8b5cf6","#ff6b8b","#f59e0b","#10b981","#6366f1","#ec4899"];
-document.getElementById('shelf').innerHTML=books.map((b,i)=>`<span class="book" style="background:${cols[i%cols.length]}">${b}</span>`).join('');
+/* Kitap rafı */
+const books=[
+ ["İnsancıklar","Dostoyevski"],["Suç ve Ceza","Dostoyevski"],["Beyaz Geceler","Dostoyevski"],["Kumarbaz","Dostoyevski"],
+ ["Karamazov Kardeşler","Şu an okuyorum 📖"],["Anna Karenina","Tolstoy"],["Serenad","Zülfü Livaneli"],
+ ["Kürk Mantolu Madonna","Sabahattin Ali"],["Kuyucaklı Yusuf","Sabahattin Ali"],["Martin Eden","Jack London"],
+ ["Uçurtma Avcısı","Khaled Hosseini"],["Dönüşüm","Franz Kafka"],["Babaya Mektup","Franz Kafka"],
+ ["Hamlet","Shakespeare"],["Romeo ve Juliet","Shakespeare"],["Ezilenler","Dostoyevski"],
+ ["Gurur ve Önyargı","Jane Austen"],["Dorian Gray'in Portresi","Oscar Wilde"]
+];
+const cols=["#0f766e","#0891b2","#7c3aed","#be185d","#d97706","#059669","#4f46e5","#db2777","#0d9488","#c2410c"];
+const sh=document.getElementById('shelf'),bi=document.getElementById('bookinfo');
+sh.innerHTML=books.map((b,i)=>`<button class="spine" style="--i:${i};--h:${150+((i*37)%55)}px;background:${cols[i%cols.length]}" data-i="${i}" aria-label="${b[0]}">${b[0]}</button>`).join('');
+sh.querySelectorAll('.spine').forEach(s=>{
+  const show=()=>{const b=books[s.dataset.i];bi.textContent=`📕 ${b[0]} · ${b[1]}`};
+  s.onmouseenter=show;s.onfocus=show;s.onclick=show;
+});
 
 /* Quiz */
 const qs=[
  {q:"Gülşah hangi şehirde doğdu?",o:["Ankara","İstanbul","Bursa"],a:1},
+ {q:"Gülşah için çay nedir?",o:["Sadece bir içecek","Huzurun simgesi","Kahvaltı süsü"],a:1},
  {q:"En sevdiği şarkıcı kim?",o:["Barış Manço","Tarkan","Sezen Aksu"],a:0},
  {q:"En sevdiği şarkı hangisi?",o:["Gesi Bağları","Dönence","Kol Düğmeleri"],a:2},
  {q:"En son izleyip bayıldığı tiyatro hangisi?",o:["Toz","Hamlet","Dorian Gray"],a:0},
@@ -461,8 +527,8 @@ const qs=[
 let qi=0,score=0;const qb=document.getElementById('quizbox');
 function showQ(){
   if(qi>=qs.length){
-    qb.innerHTML=`<h3>Sonuç: ${score} / ${qs.length} 🎉</h3><p>${score>=5?'Beni çok iyi tanıyorsun! 🌷':'Biraz daha gezinirsen daha iyi tanırsın 😊'}</p><br><button class="btn" onclick="qi=0;score=0;showQ()">Tekrar dene</button>`;
-    if(score>=5)confetti();return}
+    qb.innerHTML=`<h3>Sonuç: ${score} / ${qs.length} 🎉</h3><p>${score>=6?'Beni çok iyi tanıyorsun! Çay benden 🌷':'Biraz daha gezinirsen daha iyi tanırsın 😊'}</p><br><button class="btn" onclick="qi=0;score=0;showQ()">Tekrar dene</button>`;
+    if(score>=6)confetti();return}
   const q=qs[qi];
   qb.innerHTML=`<small>Soru ${qi+1}/${qs.length}</small><h3>${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`;
   qb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -477,7 +543,7 @@ showQ();
 /* Konfeti */
 function confetti(){
   for(let i=0;i<70;i++){
-    const s=document.createElement('span');s.textContent=['🌷','✨','💗','🌸','🎉'][i%5];
+    const s=document.createElement('span');s.textContent=['🌷','✨','💗','🌸','☕'][i%5];
     Object.assign(s.style,{position:'fixed',left:Math.random()*100+'vw',top:'-30px',fontSize:(16+Math.random()*20)+'px',zIndex:400,pointerEvents:'none',transition:'transform 2.5s ease-in,opacity 2.5s'});
     document.body.appendChild(s);
     requestAnimationFrame(()=>{s.style.transform=`translateY(105vh) rotate(${Math.random()*720}deg)`;s.style.opacity=0});
