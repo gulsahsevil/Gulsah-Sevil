@@ -23,6 +23,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;overflow-x:hidden;transition:background .4s,color .4s}
+body.modal-open{overflow:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;
   background:radial-gradient(circle at 10% 10%,#14b8a633,transparent 40%),radial-gradient(circle at 90% 20%,#ff6b8b22,transparent 40%),radial-gradient(circle at 50% 100%,#8b5cf622,transparent 45%)}
 canvas#petals{position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -34,7 +35,7 @@ section{padding:90px 6vw;max-width:1200px;margin:auto}
 .sub{text-align:center;color:var(--muted);margin-bottom:46px}
 .title::after{content:"🌸";display:block;font-size:1.2rem;-webkit-text-fill-color:initial;margin-top:4px}
 .card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s}
-.card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 18px 40px #14b8a655}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #14b8a655}
 .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.show{opacity:1;transform:none}
@@ -43,6 +44,8 @@ section{padding:90px 6vw;max-width:1200px;margin:auto}
 .btn.alt{background:linear-gradient(135deg,var(--coral),var(--sun))}
 .headline{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;line-height:1.3;background:linear-gradient(90deg,var(--t),var(--vio),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
 .badge{display:inline-block;background:#14b8a622;border:1px solid var(--t);padding:4px 14px;border-radius:30px;font-size:.85rem;margin:4px 4px 4px 0}
+.plink{display:inline-block;margin-top:12px;color:var(--coral);font-weight:600;text-decoration:none;border-bottom:1px dashed var(--coral);transition:.3s}
+.plink:hover{letter-spacing:.5px}
 
 /* NAV */
 nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 4vw;background:var(--card);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -68,7 +71,7 @@ nav ul a:hover{background:var(--t);color:#fff}
 @keyframes blink{50%{opacity:0}}
 .poem{max-width:560px;margin:34px auto 0;padding:24px 28px;font-family:'Playfair Display',serif;font-style:italic;font-size:1.08rem;border-left:5px solid var(--coral);border-radius:0 24px 24px 0;background:var(--card);box-shadow:var(--shadow);text-align:left}
 .cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.scroll{margin-top:40px;font-size:1.6rem;animation:bounce 1.6s infinite}
+.scroll{margin-top:40px;font-size:1.6rem;animation:bounce 1.6s infinite;text-decoration:none;display:inline-block}
 @keyframes bounce{50%{transform:translateY(12px)}}
 
 /* ABOUT */
@@ -94,13 +97,13 @@ nav ul a:hover{background:var(--t);color:#fff}
 /* BOOK SHELF */
 .shelfwrap{margin-top:26px;padding:30px 16px 0;border-radius:18px;background:linear-gradient(#0000,#14b8a615)}
 .shelf{display:flex;align-items:flex-end;justify-content:center;gap:5px;flex-wrap:wrap;border-bottom:14px solid #8b5a2b;border-radius:0 0 8px 8px;box-shadow:0 14px 0 -4px #5b3a1a55;min-height:200px;padding:0 10px}
-.spine{writing-mode:vertical-rl;text-orientation:mixed;height:var(--h);min-width:46px;padding:12px 8px;border-radius:6px 6px 2px 2px;color:#fff;font:600 .82rem 'Poppins';letter-spacing:.5px;cursor:pointer;box-shadow:inset -4px 0 0 #0003,inset 3px 0 0 #fff3,0 4px 8px #0003;transform-origin:bottom center;transition:transform .35s,box-shadow .35s;position:relative;text-align:center;border:none}
-.spine::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:#ffffff66}
-.spine:hover,.spine:focus{transform:translateY(-22px) rotate(-5deg);box-shadow:0 14px 18px #0005,inset -4px 0 0 #0003}
-.reveal.show .spine{animation:drop .9s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i)*.09s)}
+a.spine{display:block;writing-mode:vertical-rl;text-orientation:mixed;height:var(--h);min-width:46px;padding:12px 8px;border-radius:6px 6px 2px 2px;color:#fff;font:600 .82rem 'Poppins';letter-spacing:.5px;cursor:pointer;text-decoration:none;box-shadow:inset -4px 0 0 #0003,inset 3px 0 0 #fff3,0 4px 8px #0003;transform-origin:bottom center;transition:transform .35s,box-shadow .35s;position:relative;text-align:center}
+a.spine::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:#ffffff66}
+a.spine:hover,a.spine:focus{transform:translateY(-22px) rotate(-5deg);box-shadow:0 14px 18px #0005,inset -4px 0 0 #0003}
+.reveal.show a.spine{animation:drop .9s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i)*.09s)}
 @keyframes drop{from{opacity:0;transform:translateY(-220px) rotate(-35deg)}}
 .reading{margin-top:22px;text-align:center}
-.now{border:2px dashed var(--coral);animation:pulse 2s infinite}
+.now{border:2px dashed var(--coral);animation:pulse 2s infinite;text-decoration:none}
 @keyframes pulse{50%{box-shadow:0 0 0 10px #ff6b8b22}}
 #bookinfo{text-align:center;min-height:2em;margin-top:14px;font-style:italic;color:var(--muted)}
 
@@ -121,7 +124,7 @@ nav ul a:hover{background:var(--t);color:#fff}
 .vinyl{width:130px;height:130px;margin:0 auto 18px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 3px,#222 3px 6px);display:grid;place-items:center;animation:spin 5s linear infinite;box-shadow:var(--shadow)}
 .vinyl span{width:46px;height:46px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-size:1.3rem}
 @keyframes spin{to{transform:rotate(360deg)}}
-.manco{width:190px;height:190px;object-fit:cover;object-position:top;border-radius:50%;border:5px solid var(--coral);margin:0 auto 10px;display:block;box-shadow:var(--shadow)}
+.manco{width:190px;height:190px;object-fit:cover;object-position:top;border-radius:50%;border:5px solid var(--coral);margin:0 auto 10px;display:block;box-shadow:var(--shadow);cursor:zoom-in}
 .mancocap{font-family:'Caveat';font-size:1.5rem;color:var(--coral);margin-bottom:14px}
 
 /* THEATRE */
@@ -131,16 +134,21 @@ nav ul a:hover{background:var(--t);color:#fff}
 .poster span{position:relative}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;z-index:1}
 blockquote{border-left:4px solid var(--t);padding-left:16px;font-style:italic;margin-top:14px}
+.stagehead{margin:28px 0 4px}
 
 /* PHOTOS */
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}
-.ph{aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow);background:var(--grad)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:18px}
+.ph{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow);background:var(--grad)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.ph:hover img{transform:scale(1.1) rotate(1deg)}
+.ph:hover img{transform:scale(1.1)}
+.ph .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,#000a);color:#fff;font-size:.82rem;transform:translateY(100%);transition:.4s}
+.ph:hover .cap{transform:none}
+.placecard h3{display:flex;gap:8px;align-items:center}
+.placecard p.note{color:var(--muted)}
 #lb{position:fixed;inset:0;background:#000d;z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 #lb.open{display:flex}
 #lbimg{max-width:92vw;max-height:78vh;border-radius:14px;box-shadow:0 10px 40px #000}
-#lbcap{color:#fff;margin-top:12px;font-size:.95rem}
+#lbcap{color:#fff;margin-top:12px;font-size:.95rem;text-align:center}
 .lbx{position:absolute;top:16px;right:26px;color:#fff;font-size:2.6rem;cursor:pointer;line-height:1}
 .lbn{position:absolute;top:50%;transform:translateY(-50%);background:#ffffff33;border:none;color:#fff;font-size:2.4rem;width:52px;height:52px;border-radius:50%;cursor:pointer}
 .lbn:hover{background:#ffffff66}
@@ -163,7 +171,7 @@ blockquote{border-left:4px solid var(--t);padding-left:16px;font-style:italic;ma
 .glass::after{content:"";position:absolute;top:8px;left:12px;width:10px;height:60%;background:#ffffff88;border-radius:10px;filter:blur(1px)}
 .saucer{width:170px;height:20px;margin:-6px auto 0;border-radius:50%;background:linear-gradient(#fff,#fca5a5);box-shadow:0 8px 14px #0004;border:2px solid #f87171}
 .status{margin:16px 0 10px;font-family:'Caveat';font-size:1.6rem;color:var(--coral);min-height:1.6em}
-.clock{display:inline-block;font-family:'Caveat';font-size:1.3rem;padding:2px 16px;border-radius:30px;background:#ff6b8b22;margin-bottom:10px}
+.clock{display:inline-block;font-family:'Caveat';font-size:1.4rem;padding:2px 18px;border-radius:30px;background:#ff6b8b22;margin-bottom:10px}
 
 /* QUIZ */
 .quiz{max-width:640px;margin:auto;text-align:center}
@@ -180,13 +188,35 @@ blockquote{border-left:4px solid var(--t);padding-left:16px;font-style:italic;ma
 footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 #top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:none;background:var(--grad);color:#fff;font-size:1.3rem;cursor:pointer;display:none;z-index:150;box-shadow:var(--shadow)}
 
-/* PRINT = CV */
+/* CV (resmi özgeçmiş) */
+#cvmodal{position:fixed;inset:0;background:#000b;z-index:600;display:none;overflow:auto;padding:20px}
+#cvmodal.open{display:block}
+.cvbar{max-width:794px;margin:0 auto 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:#fff;font-size:.88rem}
+#cvsheet{background:#fff;color:#1f2937;max-width:794px;margin:0 auto 30px;display:grid;grid-template-columns:260px 1fr;font-family:'Poppins',sans-serif;line-height:1.5;font-size:.84rem;box-shadow:0 10px 40px #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen and (max-width:640px){#cvsheet{grid-template-columns:1fr}}
+.cvside{background:linear-gradient(180deg,#0f766e,#14b8a6 60%,#06b6d4);color:#fff;padding:28px 20px}
+.cvmono{width:84px;height:84px;border-radius:50%;background:#ffffff33;border:3px solid #fff;display:grid;place-items:center;font:700 1.9rem 'Playfair Display',serif;margin:0 auto 18px}
+.cvside h4{font:600 .78rem 'Poppins';letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #ffffff88;padding-bottom:4px;margin:18px 0 8px}
+.cvside p,.cvside li{font-size:.8rem;word-break:break-word}
+.cvside ul{list-style:none}
+.cvside li{margin-bottom:5px}
+.cvmain{padding:28px 26px}
+.cvmain h1{font:800 2rem 'Playfair Display',serif;color:#0f766e;line-height:1.1}
+.cvrole{color:#0891b2;font-weight:600;margin:4px 0 14px}
+.cvmain h4{font:600 .82rem 'Poppins';letter-spacing:2px;text-transform:uppercase;color:#0f766e;border-bottom:2px solid #14b8a6;padding-bottom:3px;margin:16px 0 8px}
+.cvitem{margin-bottom:8px}
+.cvitem b{display:block}
+.cvitem span{color:#6b7280;font-size:.78rem}
+.cvmain ul{padding-left:18px}
+
+/* PRINT = sadece CV */
 @media print{
-  nav,#top,canvas,#progress,.cta,.scroll,#quiz,#music,#tea,#poems,#foto,#lb,.noprint,footer{display:none!important}
-  body{background:#fff;color:#000}
-  .reveal{opacity:1!important;transform:none!important}
-  section{padding:20px 0;page-break-inside:avoid}
-  .card{box-shadow:none;border:1px solid #ccc;background:#fff}
+  @page{size:A4;margin:0}
+  body>*:not(#cvmodal){display:none!important}
+  body{background:#fff!important}
+  #cvmodal{position:static!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important}
+  .cvbar{display:none!important}
+  #cvsheet{box-shadow:none!important;margin:0!important;max-width:none!important;width:210mm;min-height:297mm}
 }
 </style>
 </head>
@@ -229,9 +259,9 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   </div>
   <div class="cta">
     <a href="#about" class="btn" data-en="Get to know me ✨">Beni tanı ✨</a>
-    <button class="btn alt" onclick="window.print()" data-en="Download CV (PDF) 📄">CV İndir (PDF) 📄</button>
+    <button class="btn alt" data-cv data-en="My CV (PDF) 📄">Özgeçmişim (PDF) 📄</button>
   </div>
-  <div class="scroll">⌄</div>
+  <a class="scroll" href="#about" aria-label="Aşağı kaydır">⌄</a>
 </section>
 
 <!-- ABOUT -->
@@ -247,7 +277,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <div class="card reveal">
       <h3>🚪 Beklenmedik bir kapı</h3><br>
       <div class="headline">Sosyal hizmet beni buldu.</div><br>
-      <p>Aklımda hiç olmayan bir kapıydı; açıldığında aradığım cevabı içeride buldum: insanlara iyi gelmek. Anlamak, dinlemek, gerektiğinde yanında durmak... Bilgisini şefkatle birleştiren bir uzman olmak istiyorum.</p>
+      <p>Aklımda hiç olmayan bir kapıydı; açıldığında aradığım cevabı içeride buldum: insanlara iyi gelmek. Anlamak, dinlemek, gerektiğinde yanında durmak... Bilgisini şefkatle birleştiren bir sosyal çalışmacı olmak istiyorum.</p>
     </div>
   </div>
   <br>
@@ -269,14 +299,14 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <div class="card stat reveal"><b data-n="17">0</b>kitapla yolculuk</div>
     <div class="card stat reveal"><b data-n="2">0</b>devam eden kurs</div>
     <div class="card stat reveal"><b data-n="2">0</b>sevdiğim şiir</div>
-    <div class="card stat reveal"><b data-n="15">0</b>kare, sitemde</div>
+    <div class="card stat reveal"><b data-n="26">0</b>fotoğraf karesi</div>
   </div>
 </section>
 
 <!-- VALUES -->
 <section id="values">
   <h2 class="title" data-en="My Values">Değerlerim</h2>
-  <p class="sub">Dört kelimeyle yön duygum</p>
+  <p class="sub" data-en="My sense of direction in four words">Dört kelimeyle yön duygum</p>
   <div class="grid values">
     <div class="card reveal"><div class="ico">🕊️</div><h3>İnanç</h3><p>Kararlarımın sessiz pusulası.</p></div>
     <div class="card reveal"><div class="ico">💎</div><h3>Dürüstlük</h3><p>Her ilişkinin sağlam zemini.</p></div>
@@ -300,9 +330,9 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 <!-- EDUCATION -->
 <section id="education">
   <h2 class="title" data-en="Education & Growth">Eğitim & Gelişim</h2>
-  <p class="sub">Öğrenmek bitmeyen bir yolculuk</p>
+  <p class="sub" data-en="Learning is a journey that never ends">Öğrenmek bitmeyen bir yolculuk</p>
   <div class="grid">
-    <div class="card reveal"><h3>🎓 İZÜ</h3><b>İstanbul Sabahattin Zaim Üniversitesi</b><p>Sosyal Hizmet · 2. sınıf</p><br><p>Burası benim için diploma kadar, kendimi geliştirdiğim bir atölye.</p></div>
+    <div class="card reveal"><h3>🎓 İZÜ</h3><b>İstanbul Sabahattin Zaim Üniversitesi</b><p>Sosyal Hizmet · 2. sınıf</p><br><p>Burası benim için diploma kadar, kendimi geliştirdiğim bir atölye.</p><a class="plink" href="https://www.izu.edu.tr" target="_blank" rel="noopener">izu.edu.tr →</a></div>
     <div class="card reveal"><h3>🏫 Lise</h3><b>Halil Bekmezci Anadolu Lisesi</b></div>
     <div class="card reveal"><h3>🇬🇧 İngilizce</h3><p>Hedefim: konuşarak, akıcı ve cesurca iletişim kurmak.</p></div>
     <div class="card reveal"><h3>🤟 Türk İşaret Dili</h3><p>İletişimin farklı yüzlerini öğreniyorum.</p><br><span class="badge">⏳ Sertifika sürecine hazırlanıyorum</span></div>
@@ -311,7 +341,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <div class="card reveal">
     <h3>🎯 Hedeflerim</h3><br>
     <div class="grid">
-      <div><div class="headline">Nitelikli bir uzman</div><p>Bilgiyi insanî değerlerle buluşturan bir sosyal hizmetçi.</p></div>
+      <div><div class="headline">Nitelikli bir sosyal çalışmacı</div><p>Bilgiyi insanî değerlerle buluşturmak.</p></div>
       <div><div class="headline">Gönüllülük</div><p>Dokunabildiğim her yerde bir iz bırakmak.</p></div>
       <div><div class="headline">Geniş bir dünya</div><p>Dil, yolculuk ve uluslararası deneyimler.</p></div>
       <div><div class="headline">Tek bir kalıba sığmamak</div><p>Hayat boyu okumak, üretmek, keşfetmek.</p></div>
@@ -322,20 +352,20 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 <!-- BOOKS -->
 <section id="books">
   <h2 class="title" data-en="Literature & Books">Edebiyat & Kitaplık</h2>
-  <p class="sub">Sayfalar arasında kendi evim 📚</p>
+  <p class="sub" data-en="My own home between the pages 📚">Sayfalar arasında kendi evim 📚</p>
   <div class="card reveal">
     <div class="headline" style="text-align:center">Rus klasikleri: en tanıdık, en derin yurt.</div><br>
     <p style="text-align:center">Dostoyevski'nin <i>İnsancıklar</i>'ıyla açılan kapı, bugün <i>Karamazov Kardeşler</i>'e uzandı. Tolstoy'un <i>Anna Karenina</i>'sı da bu yolda yoldaşım oldu. İnsanın iç dünyasındaki çelişkiler beni en çok çeken yer.</p>
     <div class="shelfwrap"><div class="shelf" id="shelf"></div></div>
-    <div id="bookinfo">Bir kitabın üstüne gel, rafta başını kaldırsın 📖</div>
-    <div class="reading"><span class="badge now">📖 Şu an elimde: Karamazov Kardeşler</span></div>
+    <div id="bookinfo">Bir kitaba tıkla: Google Kitaplar'da açılır 📖</div>
+    <div class="reading"><a class="badge now" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=bks&q=Karamazov+Karde%C5%9Fler+Dostoyevski">📖 Şu an elimde: Karamazov Kardeşler</a></div>
   </div>
 </section>
 
 <!-- POEMS -->
 <section id="poems">
   <h2 class="title" data-en="Poetry">Şiir</h2>
-  <p class="sub">Kelimelerin en sessiz, en derin hâli 🪶</p>
+  <p class="sub" data-en="The quietest, deepest form of words 🪶">Kelimelerin en sessiz, en derin hâli 🪶</p>
   <div class="poems">
     <div class="card poemcard gemi reveal">
       <div class="big">⛵</div>
@@ -343,6 +373,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
       <div class="by">Yahya Kemal Beyatlı</div><br>
       <div class="headline">Uzaklaşan bir geminin ardında kalan sessizlik.</div><br>
       <p>Veda, hüzün ve zamanın akışı; hepsi tek bir sahnede.</p>
+      <a class="plink" target="_blank" rel="noopener" href="https://www.google.com/search?q=Sessiz+Gemi+Yahya+Kemal+Beyatl%C4%B1+%C5%9Fiir">Şiiri oku →</a>
     </div>
     <div class="card poemcard sis reveal">
       <div class="big">🌫️</div>
@@ -350,6 +381,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
       <div class="by">Tevfik Fikret</div><br>
       <div class="headline">Üzerine çöken puslu bir havada derin bir sorgulama.</div><br>
       <p>Gözlem gücü yüksek, düşündüren, insanı dönüp bakmaya iten bir şiir.</p>
+      <a class="plink" target="_blank" rel="noopener" href="https://www.google.com/search?q=Sis+Tevfik+Fikret+%C5%9Fiir">Şiiri oku →</a>
     </div>
   </div>
 </section>
@@ -357,9 +389,9 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 <!-- MUSIC -->
 <section id="music">
   <h2 class="title" data-en="Music & Guitar">Müzik & Gitar</h2>
-  <p class="sub">Kendimle baş başa kaldığım oda 🎸</p>
+  <p class="sub" data-en="The room where I'm alone with myself 🎸">Kendimle baş başa kaldığım oda 🎸</p>
   <div class="card music reveal">
-    <img class="manco" src="images/baris-manco.jpg" alt="Barış Manço" onerror="this.remove()">
+    <img class="manco" id="mancopic" src="images/baris-manco.jpg" alt="Barış Manço" onerror="this.remove()">
     <div class="mancocap">En sevdiğim sanatçı: Barış Manço</div>
     <div class="vinyl"><span>🎵</span></div>
     <div class="headline">Teller titrer, zihin dinlenir.</div><br>
@@ -370,17 +402,24 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 
 <!-- THEATRE & SERIES -->
 <section id="theatre">
-  <h2 class="title" data-en="Theatre & Screen">Tiyatro Köşem</h2>
-  <p class="sub">Perde açılınca dünya değişir 🎭</p>
-  <div class="theatre card reveal">
-    <div class="poster"><span>🎭<br>TOZ</span><img id="tozafis" src="images/toz-afis.jpg" alt="Toz tiyatro afişi" onerror="this.remove()"></div>
-    <div>
-      <div class="badge">Zerrin Tekindor</div>
-      <h3 style="margin:8px 0">Toz</h3>
-      <div class="headline">Tek kişilik dev kadro.</div><br>
-      <p>Tek sahne, yedi sekiz karakter ve açık kalan bir ağız. Bir oyuncunun bu kadar çok hayata dönüşebilmesi büyüleyiciydi.</p>
-      <blockquote>İnsan, doğduğu evin gölgesinden kaçamaz; er ya da geç yüzleşir.</blockquote>
+  <h2 class="title" data-en="Theatre Corner">Tiyatro Köşem</h2>
+  <p class="sub" data-en="When the curtain rises, the world changes 🎭">Perde açılınca dünya değişir 🎭</p>
+  <div class="card reveal">
+    <div class="theatre">
+      <div class="poster"><span>🎭<br>TOZ</span><img id="tozafis" src="images/toz-afis.jpg" alt="Toz tiyatro afişi" onerror="this.remove()"></div>
+      <div>
+        <div class="badge">Zerrin Tekindor</div>
+        <h3 style="margin:8px 0">Toz</h3>
+        <div class="headline">Tek kişilik dev kadro.</div><br>
+        <p>Tek sahne, yedi sekiz karakter ve açık kalan bir ağız. Bir oyuncunun bu kadar çok hayata dönüşebilmesi büyüleyiciydi.</p>
+        <br>
+        <div class="headline" style="font-size:1.3rem">Hayatın sessiz trajedisi.</div>
+        <blockquote>Ne kadar kaçarsak kaçalım, çocukluğun evi peşimizden gelir. Annelerimizin kaderi, öğrendiğimiz her şey bir gün çıkıp karşımıza oturur; belki de hayatın en sessiz trajedisi budur.</blockquote>
+      </div>
     </div>
+    <h3 class="stagehead">🎬 Sahneden kareler</h3>
+    <p style="color:var(--muted)">Tiyatro anında çektiğim fotoğraflar. Büyütmek için dokun.</p>
+    <div class="gal" id="g-toz"></div>
   </div>
   <br>
   <div class="card reveal">
@@ -393,29 +432,53 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 <!-- PHOTOS -->
 <section id="foto">
   <h2 class="title" data-en="Photography & Travel Notes">Fotoğraf & Gezi Defterim</h2>
-  <p class="sub">Elimden geldiğince güzel kareler 📸</p>
+  <p class="sub" data-en="The best frames I can make 📸">Elimden geldiğince güzel kareler 📸</p>
   <div class="card reveal">
     <div class="headline">Bir kare, bazen bir hikâyenin tamamı.</div>
-    <p style="margin-top:10px">Fotoğraf çekmeyi seviyorum; ayrıntıları fark etmek, bir anı durdurmak bana iyi geliyor. Bunlar da gezdiğim iki güzel durak. Büyütmek için bir kareye dokun.</p>
+    <p style="margin-top:10px">Fotoğraf çekmek benim için bir hobi; ayrıntıyı fark etmenin, anı durdurmanın ve bir kareyle hikâye anlatmanın yolu. Aşağıda gezdiğim, gördüğüm yerlerden seçtiklerim var. Büyütmek için bir kareye dokun.</p>
   </div>
   <br>
-  <div class="card reveal">
-    <h3>🎸 Barış Manço Evi</h3>
-    <p style="color:var(--muted)">Artık bir müze olarak yaşıyor.</p>
-    <div class="gal" id="g-manco"></div>
+  <div class="card placecard reveal">
+    <h3>🌆 İstanbul</h3>
+    <p class="note">Nakkaştepe'den ve şehrin başka köşelerinden.</p>
+    <div class="gal" id="g-istanbul"></div>
   </div>
   <br>
-  <div class="card reveal">
+  <div class="card placecard reveal">
+    <h3>🏘️ Safranbolu · Karabük</h3>
+    <p class="note">Karabüklü olmanın gururu: Safranbolu ve Gizli Cennet'teki taş değirmen.</p>
+    <div class="gal" id="g-safranbolu"></div>
+  </div>
+  <br>
+  <div class="card placecard reveal">
+    <h3>🏰 Kastamonu</h3>
+    <p class="note">Kastamonu Kalesi'nden bir kare.</p>
+    <div class="gal" id="g-kastamonu"></div>
+  </div>
+  <br>
+  <div class="card placecard reveal">
+    <h3>🛤️ Köyümün yolu</h3>
+    <p class="note">Hep aynı yola çıkar insan: köye.</p>
+    <div class="gal" id="g-koy"></div>
+  </div>
+  <br>
+  <div class="card placecard reveal">
     <h3>🏛️ Beylerbeyi Sarayı</h3>
-    <p style="color:var(--muted)">Boğaz kıyısında zarif bir saray.</p>
+    <p class="note">Boğaz kıyısında zarif bir saray.</p>
     <div class="gal" id="g-beylerbeyi"></div>
+  </div>
+  <br>
+  <div class="card placecard reveal">
+    <h3>🎸 Barış Manço Evi</h3>
+    <p class="note">Artık bir müze olarak yaşıyor.</p>
+    <div class="gal" id="g-manco"></div>
   </div>
 </section>
 
 <!-- TEA -->
 <section id="tea">
   <h2 class="title" data-en="Tea Time">Çay Saati</h2>
-  <p class="sub">Bir bardak çaydan fazlası ☕</p>
+  <p class="sub" data-en="More than a cup of tea ☕">Bir bardak çaydan fazlası ☕</p>
   <div class="card tea reveal" id="teacard">
     <div class="stage" id="stage">
       <div class="steam"><i></i><i></i><i></i></div>
@@ -425,11 +488,11 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
       <button class="btn alt" id="brewbtn" type="button">☕ Çayı demle</button>
     </div>
     <div>
-      <div class="headline">Çay bir içecekten fazlası: bir huzur ayini.</div><br>
-      <p>Demlenişini izlemek bile içimi yatıştırır. Çay, bana her zaman aynı şeyi fısıldar: "Bir çay içelim, toparlarız."</p><br>
-      <div class="clock">🕘 Akşam dokuz</div>
-      <div class="headline" style="font-size:1.4rem">Günün en yumuşak saati.</div><br>
-      <p>Akşamın dokuzunda ailece çayın etrafında toplanırız; tek bir sofra, tek bir sıcaklık. Böyle anların çok olmayacağını biliyorum, belki bu yüzden şimdiden özlüyorum ve her bardağın kıymetini bilmek istiyorum.</p>
+      <div class="headline">Çay, içecekten fazlası: bir toparlanma ayini.</div><br>
+      <p>Demlenişini izlemek bile içimi yatıştırır. Çay bana hep aynı sözü verir: "Bir çay içelim; yoluna girmeyecek şey yok."</p><br>
+      <div class="clock">🕘 Akşam 21.00</div>
+      <div class="headline" style="font-size:1.4rem">Günün en tatlı saati.</div><br>
+      <p>Akşam dokuzda ailece çayın etrafında toplanırız: tek sofra, tek sıcaklık, bitmeyen bir sohbet. Bu anların hep böyle sürmeyeceğini biliyorum; o yüzden tam içindeyken bile özlemeye başlıyorum. Her bardağı bir hatıra gibi yudumluyorum.</p>
       <br>
       <span class="badge">🫖 demlenişi izlemek</span><span class="badge">👨‍👩‍👧 aile sofrası</span><span class="badge">🌿 içi toparlayan sıcaklık</span>
     </div>
@@ -439,19 +502,19 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 <!-- QUIZ -->
 <section id="quiz">
   <h2 class="title" data-en="How well do you know me?">Beni ne kadar tanıyorsun?</h2>
-  <p class="sub">Küçük bir bilgi yarışması 🎯</p>
+  <p class="sub" data-en="A little quiz 🎯">Küçük bir bilgi yarışması 🎯</p>
   <div class="card quiz reveal" id="quizbox"></div>
 </section>
 
 <!-- CONTACT (en son) -->
 <section id="contact">
   <h2 class="title" data-en="Contact">İletişim</h2>
-  <p class="sub">İş birliği ve gönüllülük için yazabilirsin 💌</p>
+  <p class="sub" data-en="Write to me for collaboration and volunteering 💌">İş birliği ve gönüllülük için yazabilirsin 💌</p>
   <div class="card contact reveal">
     <a class="mail" href="mailto:gulsahsevil085@gmail.com">📧 gulsahsevil085@gmail.com</a>
     <a class="mail" href="mailto:050325016@std.izu.edu.tr">🎓 050325016@std.izu.edu.tr (öğrenci maili)</a>
     <a class="mail" target="_blank" rel="noopener" href="https://github.com/gulsahsevil">💻 GitHub profilim</a>
-    <br><button class="btn alt noprint" onclick="window.print()">📄 CV'mi PDF olarak kaydet</button>
+    <br><button class="btn alt" data-cv>📄 Özgeçmişimi aç / PDF kaydet</button>
   </div>
 </section>
 
@@ -467,6 +530,70 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <p id="lbcap"></p>
 </div>
 
+<!-- RESMİ ÖZGEÇMİŞ (yazdırılınca sadece bu çıkar) -->
+<div id="cvmodal">
+  <div class="cvbar">
+    <button class="btn" type="button" onclick="window.print()">📄 PDF olarak kaydet / yazdır</button>
+    <button class="btn alt" type="button" id="cvclose">Kapat</button>
+    <span>Açılan pencerede "Hedef" olarak "PDF olarak kaydet" seç.</span>
+  </div>
+  <div id="cvsheet">
+    <aside class="cvside">
+      <div class="cvmono">GS</div>
+      <h4>İletişim</h4>
+      <ul>
+        <li>✉ gulsahsevil085@gmail.com</li>
+        <li>🎓 050325016@std.izu.edu.tr</li>
+        <li>💻 github.com/gulsahsevil</li>
+        <li>📍 İstanbul</li>
+      </ul>
+      <h4>Kişisel Bilgiler</h4>
+      <p>Doğum: 17 Nisan 2008, İstanbul</p>
+      <h4>Diller</h4>
+      <ul>
+        <li><b>Türkçe</b> · Ana dil</li>
+        <li><b>İngilizce</b> · Kurs devam ediyor</li>
+        <li><b>Türk İşaret Dili</b> · Kurs devam ediyor</li>
+      </ul>
+      <h4>İlgi Alanları</h4>
+      <ul>
+        <li>Kitap okumak (Rus klasikleri)</li>
+        <li>Gitar (amatör)</li>
+        <li>Tiyatro ve sahne sanatları</li>
+        <li>Fotoğrafçılık</li>
+        <li>Müzik</li>
+        <li>Müze ve kültürel geziler</li>
+      </ul>
+      <h4>Değerler</h4>
+      <p>İnanç · Dürüstlük · Merhamet · Saygı</p>
+    </aside>
+    <main class="cvmain">
+      <h1>Gülşah Sevil</h1>
+      <div class="cvrole">Sosyal Hizmet Öğrencisi</div>
+      <h4>Profil</h4>
+      <p>İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü ikinci sınıf öğrencisiyim. İnsanı ve insan ilişkilerini anlamaya, dinlemeye ve destek olmaya ilgi duyuyorum. Öğrenmeye, gözlemlemeye ve yeni deneyimlere açığım; kendimi mesleki ve kişisel olarak sürekli geliştirmeyi hedefliyorum.</p>
+      <h4>Eğitim</h4>
+      <div class="cvitem"><b>İstanbul Sabahattin Zaim Üniversitesi</b>Sosyal Hizmet Bölümü (Lisans), 2. sınıf<span>2025 – Devam ediyor</span></div>
+      <div class="cvitem"><b>Halil Bekmezci Anadolu Lisesi</b></div>
+      <h4>Kurslar ve Sertifikalar</h4>
+      <div class="cvitem"><b>Türk İşaret Dili Kursu</b>Eğitim devam ediyor; sertifika sürecine hazırlanıyorum.</div>
+      <div class="cvitem"><b>İngilizce Kursu</b>Eğitim devam ediyor; konuşma becerisini geliştirmeye odaklıyım.</div>
+      <h4>Kişisel Özellikler</h4>
+      <ul>
+        <li>Gözlemci, meraklı ve deneyime açık</li>
+        <li>Dinlemeye ve insanlara iyi gelmeye istekli</li>
+        <li>Güçlü hayal gücü ve öğrenme isteği</li>
+      </ul>
+      <h4>Hedefler</h4>
+      <ul>
+        <li>Mesleki bilgisini insanî değerlerle birleştiren nitelikli bir sosyal çalışmacı olmak</li>
+        <li>Gönüllülük çalışmalarında yer almak</li>
+        <li>Yabancı dilimi geliştirmek ve uluslararası deneyimler edinmek</li>
+      </ul>
+    </main>
+  </div>
+</div>
+
 <script>
 /* Tema */
 const root=document.documentElement;
@@ -480,7 +607,7 @@ tb.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';lo
 document.getElementById('menu').onclick=()=>document.getElementById('links').classList.toggle('open');
 document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
 
-/* Dil (menü, başlıklar, ana butonlar) */
+/* Dil (menü, başlıklar, alt başlıklar, ana butonlar) */
 let en=false;
 document.querySelectorAll('[data-en]').forEach(e=>e.dataset.tr=e.innerHTML);
 document.getElementById('lang').onclick=function(){
@@ -490,7 +617,7 @@ document.getElementById('lang').onclick=function(){
 };
 
 /* Yazan başlık */
-const lines=["Sosyal Hizmet Öğrencisi 🎓","Kitap Kurdu 📚","Amatör Gitarist 🎸","Tiyatro Sevdalısı 🎭","Çay Tutkunu ☕","Gözlemci & Hayalperest ☁️"];
+const lines=["Sosyal Hizmet Öğrencisi 🎓","Kitap Kurdu 📚","Amatör Gitarist 🎸","Tiyatro Sevdalısı 🎭","Fotoğraf Meraklısı 📸","Çay Tutkunu ☕","Gözlemci & Hayalperest ☁️"];
 let li=0,ci=0,del=false;const ty=document.getElementById('typing');
 (function tick(){
   const w=lines[li];ty.textContent=w.slice(0,ci);
@@ -499,6 +626,14 @@ let li=0,ci=0,del=false;const ty=document.getElementById('typing');
   else if(ci>0){ci--;setTimeout(tick,35)}
   else{del=false;li=(li+1)%lines.length;setTimeout(tick,300)}
 })();
+
+/* Özgeçmiş penceresi */
+const cvm=document.getElementById('cvmodal');
+function cvOpen(){cvm.classList.add('open');document.body.classList.add('modal-open');cvm.scrollTop=0}
+function cvClose(){cvm.classList.remove('open');document.body.classList.remove('modal-open')}
+document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=cvOpen);
+document.getElementById('cvclose').onclick=cvClose;
+cvm.addEventListener('click',e=>{if(e.target===cvm)cvClose()});
 
 /* Çay animasyonu */
 const stage=document.getElementById('stage'),st=document.getElementById('status'),bb=document.getElementById('brewbtn');
@@ -522,7 +657,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(b&&!b.dataset.done){b.dataset.done=1;let n=0,t=+b.dataset.n;const s=setInterval(()=>{b.textContent=++n;if(n>=t)clearInterval(s)},900/t)}
     if(e.target.id==='teacard'&&!e.target.dataset.done){e.target.dataset.done=1;setTimeout(brew,600)}
   }
-}),{threshold:.15});
+}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 
 /* Okuma çubuğu & yukarı butonu */
@@ -532,10 +667,11 @@ addEventListener('scroll',()=>{
   document.getElementById('top').style.display=h.scrollTop>500?'block':'none';
 });
 
-/* Kitap rafı */
+/* Kitap rafı: her kitap Google Kitaplar'da açılır.
+   Kendi PDF'ini yüklersen üçüncü sıraya yolunu yaz: ["İnsancıklar","Dostoyevski","kitaplar/insancliklar.pdf"] */
 const books=[
  ["İnsancıklar","Dostoyevski"],["Suç ve Ceza","Dostoyevski"],["Beyaz Geceler","Dostoyevski"],["Kumarbaz","Dostoyevski"],
- ["Karamazov Kardeşler","Şu an okuyorum 📖"],["Anna Karenina","Tolstoy"],["Serenad","Zülfü Livaneli"],
+ ["Karamazov Kardeşler","Dostoyevski"],["Anna Karenina","Tolstoy"],["Serenad","Zülfü Livaneli"],
  ["Kürk Mantolu Madonna","Sabahattin Ali"],["Kuyucaklı Yusuf","Sabahattin Ali"],["Martin Eden","Jack London"],
  ["Uçurtma Avcısı","Khaled Hosseini"],["Dönüşüm","Franz Kafka"],["Babaya Mektup","Franz Kafka"],
  ["Hamlet","Shakespeare"],["Romeo ve Juliet","Shakespeare"],["Ezilenler","Dostoyevski"],
@@ -543,49 +679,75 @@ const books=[
 ];
 const cols=["#0f766e","#0891b2","#7c3aed","#be185d","#d97706","#059669","#4f46e5","#db2777","#0d9488","#c2410c"];
 const sh=document.getElementById('shelf'),bi=document.getElementById('bookinfo');
-sh.innerHTML=books.map((b,i)=>`<button class="spine" style="--i:${i};--h:${150+((i*37)%55)}px;background:${cols[i%cols.length]}" data-i="${i}" aria-label="${b[0]}">${b[0]}</button>`).join('');
+sh.innerHTML=books.map((b,i)=>{
+  const url=b[2]?b[2]:'https://www.google.com/search?tbm=bks&q='+encodeURIComponent(b[0]+' '+b[1]);
+  return `<a class="spine" style="--i:${i};--h:${150+((i*37)%55)}px;background:${cols[i%cols.length]}" data-i="${i}" href="${url}" target="_blank" rel="noopener" title="${b[0]}">${b[0]}</a>`;
+}).join('');
 sh.querySelectorAll('.spine').forEach(s=>{
-  const show=()=>{const b=books[s.dataset.i];bi.textContent=`📕 ${b[0]} · ${b[1]}`};
-  s.onmouseenter=show;s.onfocus=show;s.onclick=show;
+  const show=()=>{const b=books[s.dataset.i];bi.textContent=`📕 ${b[0]} · ${b[1]}${b[0]==='Karamazov Kardeşler'?' · şu an okuyorum':''}`};
+  s.onmouseenter=show;s.onfocus=show;
 });
 
-/* Fotoğraf galerisi + büyütme */
+/* Büyütme penceresi */
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');
 let lbList=[],lbIdx=0;
-function lbShow(){const im=lbList[lbIdx];lbimg.src=im.src;lbcap.textContent=im.alt+'  ('+(lbIdx+1)+'/'+lbList.length+')'}
-function lbOpen(list,i){lbList=list;lbIdx=i;lbShow();lb.classList.add('open')}
+function lbShow(){const im=lbList[lbIdx];lbimg.src=im.src;lbcap.textContent=im.alt+(lbList.length>1?'  ('+(lbIdx+1)+'/'+lbList.length+')':'')}
+function lbOpen(list,i){if(!list.length)return;lbList=list;lbIdx=Math.max(0,i);lbShow();lb.classList.add('open')}
 function lbClose(){lb.classList.remove('open')}
-function lbMove(d){if(!lbList.length)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;lbShow()}
+function lbMove(d){if(lbList.length<2)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;lbShow()}
 document.getElementById('lbx').onclick=lbClose;
 document.getElementById('lbp').onclick=e=>{e.stopPropagation();lbMove(-1)};
 document.getElementById('lbnx').onclick=e=>{e.stopPropagation();lbMove(1)};
 lb.onclick=e=>{if(e.target===lb)lbClose()};
 addEventListener('keydown',e=>{
+  if(e.key==='Escape'){lbClose();cvClose()}
   if(!lb.classList.contains('open'))return;
-  if(e.key==='Escape')lbClose();
   if(e.key==='ArrowLeft')lbMove(-1);
   if(e.key==='ArrowRight')lbMove(1);
 });
-function buildGallery(boxId,prefix,count,label){
+
+/* Galeriler (dosya adı yazımı farklı olsa bile alternatifleri dener) */
+const EXT=['.jpg','.jpeg','.png','.JPG'];
+function cands(bases){const a=[];bases.forEach(b=>EXT.forEach(x=>a.push(b+x)));return a}
+function buildGallery(boxId,items){
   const box=document.getElementById(boxId);
-  for(let i=1;i<=count;i++){
+  items.forEach(it=>{
+    const list=cands(it.b);let k=0;
     const wrap=document.createElement('div');wrap.className='ph';
-    const im=document.createElement('img');
-    im.src='images/'+prefix+i+'.jpg';im.alt=label+' '+i;im.loading='lazy';
-    im.onerror=()=>wrap.remove();
-    wrap.appendChild(im);
+    const im=document.createElement('img');im.alt=it.t;im.loading='lazy';
+    const cap=document.createElement('div');cap.className='cap';cap.textContent=it.t;
+    im.onerror=()=>{if(k<list.length){im.src='images/'+encodeURIComponent(list[k++])}else{wrap.remove()}};
+    im.src='images/'+encodeURIComponent(list[k++]);
+    wrap.append(im,cap);
     wrap.onclick=()=>{const all=Array.from(box.querySelectorAll('img'));lbOpen(all,all.indexOf(im))};
     box.appendChild(wrap);
-  }
+  });
 }
-buildGallery('g-manco','baris-manco-evi',6,'Barış Manço Evi');
-buildGallery('g-beylerbeyi','beylerbeyi-sarayi',9,'Beylerbeyi Sarayı');
+const seq=(prefix,n,label)=>Array.from({length:n},(_,i)=>({b:[prefix+(i+1)],t:label+' '+(i+1)}));
+buildGallery('g-toz',seq('toz-sahne',3,'Toz · sahne'));
+buildGallery('g-istanbul',[
+  {b:['istanbul1'],t:'İstanbul'},
+  {b:['istanbul-nakkas-tepe2','ıstanbul-nakkas-tepe2'],t:'Nakkaştepe, İstanbul'},
+  {b:['istanbul3'],t:'İstanbul'}
+]);
+buildGallery('g-safranbolu',[
+  {b:['safranbolu1'],t:'Safranbolu'},
+  {b:['safranbolu2'],t:'Safranbolu'},
+  {b:['safranbolu-gızlı-cennet-tas-değirmen','safranbolu-gizli-cennet-tas-degirmen','safranbolu-gızlı-cennet-tas-degirmen','safranbolu-gizli-cennet-tas-değirmen'],t:'Gizli Cennet · Taş Değirmen, Safranbolu'}
+]);
+buildGallery('g-kastamonu',[{b:['kastamonu-kale','kastamonu-kale1'],t:'Kastamonu Kalesi'}]);
+buildGallery('g-koy',[{b:['koy-yolu','köy-yolu'],t:'Köyümün yolu'}]);
+buildGallery('g-beylerbeyi',seq('beylerbeyi-sarayi',9,'Beylerbeyi Sarayı'));
+buildGallery('g-manco',seq('baris-manco-evi',6,'Barış Manço Evi'));
 const toz=document.getElementById('tozafis');
-if(toz){toz.onclick=()=>lbOpen([toz],0)}
+if(toz){toz.onclick=()=>lbOpen([toz].concat(Array.from(document.querySelectorAll('#g-toz img'))),0)}
+const mp=document.getElementById('mancopic');
+if(mp){mp.onclick=()=>lbOpen([mp],0)}
 
 /* Quiz */
 const qs=[
  {q:"Gülşah hangi şehirde doğdu?",o:["Ankara","İstanbul","Bursa"],a:1},
+ {q:"Gülşah hangi ilden?",o:["Karabük","Kastamonu","Samsun"],a:0},
  {q:"Gülşah için akşam saat 9 neyin saati?",o:["Çay saati","Spor saati","Ders saati"],a:0},
  {q:"En sevdiği şarkıcı kim?",o:["Barış Manço","Tarkan","Sezen Aksu"],a:0},
  {q:"En sevdiği şarkı hangisi?",o:["Gesi Bağları","Dönence","Kol Düğmeleri"],a:2},
@@ -597,8 +759,8 @@ const qs=[
 let qi=0,score=0;const qb=document.getElementById('quizbox');
 function showQ(){
   if(qi>=qs.length){
-    qb.innerHTML=`<h3>Sonuç: ${score} / ${qs.length} 🎉</h3><p>${score>=6?'Beni çok iyi tanıyorsun! Çay benden 🌷':'Biraz daha gezinirsen daha iyi tanırsın 😊'}</p><br><button class="btn" onclick="qi=0;score=0;showQ()">Tekrar dene</button>`;
-    if(score>=6)confetti();return}
+    qb.innerHTML=`<h3>Sonuç: ${score} / ${qs.length} 🎉</h3><p>${score>=7?'Beni çok iyi tanıyorsun! Çay benden 🌷':'Biraz daha gezinirsen daha iyi tanırsın 😊'}</p><br><button class="btn" onclick="qi=0;score=0;showQ()">Tekrar dene</button>`;
+    if(score>=7)confetti();return}
   const q=qs[qi];
   qb.innerHTML=`<small>Soru ${qi+1}/${qs.length}</small><h3>${q.q}</h3><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`;
   qb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
