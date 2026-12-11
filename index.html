@@ -195,6 +195,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
 .cvbar{max-width:794px;margin:0 auto 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:#fff;font-size:.88rem}
 #cvsheet{background:#fff;color:#1f2937;max-width:794px;margin:0 auto 30px;display:grid;grid-template-columns:260px 1fr;font-family:'Poppins',sans-serif;line-height:1.5;font-size:.84rem;box-shadow:0 10px 40px #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media screen and (max-width:640px){#cvsheet{grid-template-columns:1fr}}
+#cvsheet.pdfmode{grid-template-columns:260px 1fr!important;width:794px!important;max-width:794px!important;min-height:1118px;margin:0!important;box-shadow:none!important}
 .cvside{background:linear-gradient(180deg,#0f766e,#14b8a6 60%,#06b6d4);color:#fff;padding:28px 20px}
 .cvmono{width:84px;height:84px;border-radius:50%;background:#ffffff33;border:3px solid #fff;display:grid;place-items:center;font:700 1.9rem 'Playfair Display',serif;margin:0 auto 18px}
 .cvside h4{font:600 .78rem 'Poppins';letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #ffffff88;padding-bottom:4px;margin:18px 0 8px}
@@ -260,7 +261,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   </div>
   <div class="cta">
     <a href="#about" class="btn" data-en="Get to know me ✨">Beni tanı ✨</a>
-    <button class="btn alt" data-cv data-en="Download my CV (PDF) 📄">Özgeçmişimi indir (PDF) 📄</button>
+    <button class="btn alt" data-cv data-en="Download my CV (PDF) 📥">Özgeçmişimi indir (PDF) 📥</button>
   </div>
   <a class="scroll" href="#about" aria-label="Aşağı kaydır">⌄</a>
 </section>
@@ -300,7 +301,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <div class="card stat reveal"><b data-n="17">0</b>kitapla yolculuk</div>
     <div class="card stat reveal"><b data-n="2">0</b>devam eden kurs</div>
     <div class="card stat reveal"><b data-n="2">0</b>sevdiğim şiir</div>
-    <div class="card stat reveal"><b data-n="28">0</b>fotoğraf karesi</div>
+    <div class="card stat reveal"><b data-n="27">0</b>fotoğraf karesi</div>
   </div>
 </section>
 
@@ -359,8 +360,8 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <p style="text-align:center">Dostoyevski'nin <i>İnsancıklar</i>'ıyla açılan kapı, bugün <i>Karamazov Kardeşler</i>'e uzandı. Tolstoy'un <i>Anna Karenina</i>'sı da bu yolda yoldaşım oldu. İnsanın iç dünyasındaki çelişkiler beni en çok çeken yer.</p>
     <div class="shelfwrap"><div class="shelf" id="shelf"></div></div>
     <div id="bookinfo">👆 Bir kitabın üstüne bas ve kitaba git</div>
-    <div class="bookhint">Kitaba bastığında Google Kitaplar'da o kitabın sayfası yeni sekmede açılır. Oradan önizleyebilir ya da okuyabilirsin.</div>
-    <div class="reading"><a class="badge now" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=bks&q=Karamazov+Karde%C5%9Fler+Dostoyevski">📖 Şu an elimde: Karamazov Kardeşler · Kitaba git →</a></div>
+    <div class="bookhint">Bir kitaba basınca yeni sekmede kitabın sayfası açılır. Telif süresi dolmuş eserler (Dostoyevski, Tolstoy, Kafka, Shakespeare gibi) Project Gutenberg'de ücretsiz ve tam metin okunur; diğerleri Google Kitaplar'da açılır.</div>
+    <div class="reading"><a class="badge now" target="_blank" rel="noopener" href="https://www.gutenberg.org/ebooks/search/?query=The+Brothers+Karamazov">📖 Şu an elimde: Karamazov Kardeşler · Kitaba git →</a></div>
   </div>
 </section>
 
@@ -516,7 +517,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <a class="mail" href="mailto:gulsahsevil085@gmail.com">📧 gulsahsevil085@gmail.com</a>
     <a class="mail" href="mailto:050325016@std.izu.edu.tr">🎓 050325016@std.izu.edu.tr (öğrenci maili)</a>
     <a class="mail" target="_blank" rel="noopener" href="https://github.com/gulsahsevil">💻 GitHub profilim</a>
-    <br><button class="btn alt" data-cv>📄 Özgeçmişimi aç / PDF olarak indir</button>
+    <br><button class="btn alt" data-cv>📥 Özgeçmişimi PDF olarak indir</button>
   </div>
 </section>
 
@@ -532,12 +533,13 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <p id="lbcap"></p>
 </div>
 
-<!-- RESMİ ÖZGEÇMİŞ (yazdırılınca / indirilince sadece bu çıkar) -->
+<!-- RESMİ ÖZGEÇMİŞ -->
 <div id="cvmodal">
   <div class="cvbar">
-    <button class="btn" type="button" onclick="window.print()">📄 PDF olarak indir</button>
-    <button class="btn alt" type="button" id="cvclose">Kapat</button>
-    <span>Açılan pencerede "Hedef" olarak "PDF olarak kaydet" seç, sonra Kaydet'e bas.</span>
+    <button class="btn" type="button" id="cvdl">📥 PDF olarak indir</button>
+    <button class="btn alt" type="button" onclick="window.print()">🖨️ Yazdır</button>
+    <button class="btn" type="button" id="cvclose" style="background:#475569">Kapat</button>
+    <span id="cvnote">PDF doğrudan bilgisayarının "İndirilenler" klasörüne iner.</span>
   </div>
   <div id="cvsheet">
     <aside class="cvside">
@@ -596,6 +598,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 /* Tema */
 const root=document.documentElement;
@@ -629,11 +632,31 @@ let li=0,ci=0,del=false;const ty=document.getElementById('typing');
   else{del=false;li=(li+1)%lines.length;setTimeout(tick,300)}
 })();
 
-/* Özgeçmiş penceresi */
-const cvm=document.getElementById('cvmodal');
-function cvOpen(){cvm.classList.add('open');document.body.classList.add('modal-open');cvm.scrollTop=0}
+/* Özgeçmiş: göster + doğrudan PDF olarak indir */
+const cvm=document.getElementById('cvmodal'),cvsheet=document.getElementById('cvsheet'),cvnote=document.getElementById('cvnote');
+const cvNoteDefault=cvnote.textContent;
+function cvOpen(){cvm.classList.add('open');document.body.classList.add('modal-open');cvm.scrollTop=0;cvnote.textContent=cvNoteDefault}
 function cvClose(){cvm.classList.remove('open');document.body.classList.remove('modal-open')}
-document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=cvOpen);
+function downloadCV(){
+  if(typeof html2pdf==='undefined'){cvnote.textContent='İndirme aracı yüklenemedi; "Yazdır" ile PDF olarak kaydedebilirsin.';return}
+  cvnote.textContent='PDF hazırlanıyor...';
+  cvsheet.classList.add('pdfmode');
+  html2pdf().set({
+    margin:0,
+    filename:'Gulsah-Sevil-CV.pdf',
+    image:{type:'jpeg',quality:0.98},
+    html2canvas:{scale:2,useCORS:true,scrollY:0,backgroundColor:'#ffffff'},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+  }).from(cvsheet).save().then(()=>{
+    cvsheet.classList.remove('pdfmode');
+    cvnote.textContent='✅ İndirildi: Gulsah-Sevil-CV.pdf (İndirilenler klasörüne bak)';
+  }).catch(()=>{
+    cvsheet.classList.remove('pdfmode');
+    cvnote.textContent='İndirilemedi; "Yazdır" düğmesiyle PDF olarak kaydedebilirsin.';
+  });
+}
+document.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{cvOpen();setTimeout(downloadCV,700)});
+document.getElementById('cvdl').onclick=downloadCV;
 document.getElementById('cvclose').onclick=cvClose;
 cvm.addEventListener('click',e=>{if(e.target===cvm)cvClose()});
 
@@ -669,25 +692,44 @@ addEventListener('scroll',()=>{
   document.getElementById('top').style.display=h.scrollTop>500?'block':'none';
 });
 
-/* Kitap rafı: her kitap Google Kitaplar'da açılır.
-   Kendi PDF'ini yüklersen üçüncü sıraya yolunu yaz: ["İnsancıklar","Dostoyevski","kitaplar/insancliklar.pdf"] */
+/* Kitap rafı.
+   3. alan: kamu malı eserlerin İngilizce adı (Project Gutenberg'de ücretsiz tam metin). null ise Google Kitaplar açılır.
+   4. alan (isteğe bağlı): kendi PDF'inin yolu, örn. "kitaplar/serenad.pdf" — varsa doğrudan o PDF açılır. */
 const books=[
- ["İnsancıklar","Dostoyevski"],["Suç ve Ceza","Dostoyevski"],["Beyaz Geceler","Dostoyevski"],["Kumarbaz","Dostoyevski"],
- ["Karamazov Kardeşler","Dostoyevski"],["Anna Karenina","Tolstoy"],["Serenad","Zülfü Livaneli"],
- ["Kürk Mantolu Madonna","Sabahattin Ali"],["Kuyucaklı Yusuf","Sabahattin Ali"],["Martin Eden","Jack London"],
- ["Uçurtma Avcısı","Khaled Hosseini"],["Dönüşüm","Franz Kafka"],["Babaya Mektup","Franz Kafka"],
- ["Hamlet","Shakespeare"],["Romeo ve Juliet","Shakespeare"],["Ezilenler","Dostoyevski"],
- ["Gurur ve Önyargı","Jane Austen"],["Dorian Gray'in Portresi","Oscar Wilde"]
+ ["İnsancıklar","Dostoyevski","Poor Folk"],
+ ["Suç ve Ceza","Dostoyevski","Crime and Punishment"],
+ ["Beyaz Geceler","Dostoyevski","White Nights"],
+ ["Kumarbaz","Dostoyevski","The Gambler"],
+ ["Karamazov Kardeşler","Dostoyevski","The Brothers Karamazov"],
+ ["Anna Karenina","Tolstoy","Anna Karenina"],
+ ["Serenad","Zülfü Livaneli",null],
+ ["Kürk Mantolu Madonna","Sabahattin Ali",null],
+ ["Kuyucaklı Yusuf","Sabahattin Ali",null],
+ ["Martin Eden","Jack London","Martin Eden"],
+ ["Uçurtma Avcısı","Khaled Hosseini",null],
+ ["Dönüşüm","Franz Kafka","Metamorphosis"],
+ ["Babaya Mektup","Franz Kafka","Letter to His Father"],
+ ["Hamlet","Shakespeare","Hamlet"],
+ ["Romeo ve Juliet","Shakespeare","Romeo and Juliet"],
+ ["Ezilenler","Dostoyevski","The Insulted and Injured"],
+ ["Gurur ve Önyargı","Jane Austen","Pride and Prejudice"],
+ ["Dorian Gray'in Portresi","Oscar Wilde","The Picture of Dorian Gray"]
 ];
+function bookUrl(b){
+  if(b[3])return b[3];
+  if(b[2])return 'https://www.gutenberg.org/ebooks/search/?query='+encodeURIComponent(b[2]);
+  return 'https://www.google.com/search?tbm=bks&q='+encodeURIComponent(b[0]+' '+b[1]);
+}
 const cols=["#0f766e","#0891b2","#7c3aed","#be185d","#d97706","#059669","#4f46e5","#db2777","#0d9488","#c2410c"];
 const sh=document.getElementById('shelf'),bi=document.getElementById('bookinfo');
 const bookDefault=bi.textContent;
-sh.innerHTML=books.map((b,i)=>{
-  const url=b[2]?b[2]:'https://www.google.com/search?tbm=bks&q='+encodeURIComponent(b[0]+' '+b[1]);
-  return `<a class="spine" style="--i:${i};--h:${150+((i*37)%55)}px;background:${cols[i%cols.length]}" data-i="${i}" href="${url}" target="_blank" rel="noopener" title="Kitaba git: ${b[0]}">${b[0]} ↗</a>`;
-}).join('');
+sh.innerHTML=books.map((b,i)=>`<a class="spine" style="--i:${i};--h:${150+((i*37)%55)}px;background:${cols[i%cols.length]}" data-i="${i}" href="${bookUrl(b)}" target="_blank" rel="noopener" title="Kitaba git: ${b[0]}">${b[0]} ↗</a>`).join('');
 sh.querySelectorAll('.spine').forEach(s=>{
-  const show=()=>{const b=books[s.dataset.i];bi.textContent=`📕 ${b[0]} · ${b[1]}${b[0]==='Karamazov Kardeşler'?' · şu an okuyorum':''} — bas, kitaba git →`};
+  const show=()=>{
+    const b=books[s.dataset.i];
+    const how=b[3]?'PDF\'i aç':(b[2]?'ücretsiz oku':'Google Kitaplar\'da aç');
+    bi.textContent=`📕 ${b[0]} · ${b[1]}${b[0]==='Karamazov Kardeşler'?' · şu an okuyorum':''} — bas, ${how} →`;
+  };
   const reset=()=>{bi.textContent=bookDefault};
   s.onmouseenter=show;s.onfocus=show;s.onmouseleave=reset;s.onblur=reset;
 });
@@ -710,7 +752,7 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')lbMove(1);
 });
 
-/* Galeriler: dosya adı yazımı farklı olsa bile (ı/i, ş/s, uzantı) alternatifleri dener */
+/* Galeriler: dosya adı yazımı farklı olsa bile (ı/i, ğ/g, uzantı) alternatifleri dener */
 const EXT=['.jpg','.jpeg','.png','.JPG','.jpg.jpg'];
 function cands(bases){const a=[];bases.forEach(b=>EXT.forEach(x=>a.push(b+x)));return a}
 function buildGallery(boxId,items){
@@ -729,16 +771,19 @@ function buildGallery(boxId,items){
 }
 const seq=(prefix,n,label)=>Array.from({length:n},(_,i)=>({b:[prefix+(i+1)],t:label+' '+(i+1)}));
 const ist=r=>['i','ı','İ','I'].map(c=>c+r);
+const gizliAdlar=[];
+['gizli','gızlı'].forEach(a=>['degirmen','değirmen','değırmen','degırmen'].forEach(b=>gizliAdlar.push('safranbolu-'+a+'-cennet-tas-'+b)));
 buildGallery('g-toz',seq('toz-sahne',3,'Toz · sahne'));
 buildGallery('g-istanbul',[
-  {b:ist('stanbul1').concat(ist('stanbul-1'),ist('stanbul 1')),t:'İstanbul'},
+  {b:ist('stanbul1').concat(ist('stanbul-1')),t:'İstanbul'},
+  {b:ist('stanbul2').concat(ist('stanbul-2')),t:'İstanbul'},
   {b:ist('stanbul-nakkas-tepe2').concat(ist('stanbul-nakkas-tepe-2'),ist('stanbul-nakkastepe2')),t:'Nakkaştepe, İstanbul'},
-  {b:ist('stanbul3').concat(ist('stanbul-3'),ist('stanbul 3')),t:'İstanbul'}
+  {b:ist('stanbul3').concat(ist('stanbul-3')),t:'İstanbul'}
 ]);
 buildGallery('g-safranbolu',[
   {b:['safranbolu1'],t:'Safranbolu'},
   {b:['safranbolu2'],t:'Safranbolu'},
-  {b:['safranbolu-gızlı-cennet-tas-değirmen','safranbolu-gizli-cennet-tas-degirmen','safranbolu-gızlı-cennet-tas-degirmen','safranbolu-gizli-cennet-tas-değirmen'],t:'Gizli Cennet · Taş Değirmen, Safranbolu'}
+  {b:gizliAdlar,t:'Gizli Cennet · Taş Değirmen, Safranbolu'}
 ]);
 buildGallery('g-kastamonu',[{b:['kastamonu-kale','kastamonu-kale1'],t:'Kastamonu Kalesi'}]);
 buildGallery('g-koy',[{b:['koy-yolu','köy-yolu'],t:'Köyümün yolu'}]);
