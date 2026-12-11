@@ -301,7 +301,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <div class="card stat reveal"><b data-n="17">0</b>kitapla yolculuk</div>
     <div class="card stat reveal"><b data-n="2">0</b>devam eden kurs</div>
     <div class="card stat reveal"><b data-n="2">0</b>sevdiğim şiir</div>
-    <div class="card stat reveal"><b data-n="27">0</b>fotoğraf karesi</div>
+    <div class="card stat reveal"><b data-n="26">0</b>fotoğraf karesi</div>
   </div>
 </section>
 
@@ -777,8 +777,7 @@ buildGallery('g-toz',seq('toz-sahne',3,'Toz · sahne'));
 buildGallery('g-istanbul',[
   {b:ist('stanbul1').concat(ist('stanbul-1')),t:'İstanbul'},
   {b:ist('stanbul2').concat(ist('stanbul-2')),t:'İstanbul'},
-  {b:ist('stanbul-nakkas-tepe2').concat(ist('stanbul-nakkas-tepe-2'),ist('stanbul-nakkastepe2')),t:'Nakkaştepe, İstanbul'},
-  {b:ist('stanbul3').concat(ist('stanbul-3')),t:'İstanbul'}
+  {b:ist('stanbul-nakkas-tepe2').concat(ist('stanbul-nakkas-tepe-2'),ist('stanbul-nakkastepe2')),t:'Nakkaştepe, İstanbul'}
 ]);
 buildGallery('g-safranbolu',[
   {b:['safranbolu1'],t:'Safranbolu'},
@@ -841,7 +840,7 @@ const ps=Array.from({length:22},()=>({x:Math.random()*innerWidth,y:Math.random()
 (function draw(){
   cx.clearRect(0,0,cv.width,cv.height);
   ps.forEach(p=>{p.y+=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.6;
-    if(p.y>cv.height+30){p.y=-30;p.x=Math.random()*cv.width}
+    if(p.y>cv.height+30){p.y=-30;p.x=Math.random()*innerWidth}
     cx.globalAlpha=.55;cx.font=p.s+'px serif';cx.fillText(p.e,p.x,p.y)});
   requestAnimationFrame(draw);
 })();
