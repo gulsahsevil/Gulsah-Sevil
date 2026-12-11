@@ -105,7 +105,8 @@ a.spine:hover,a.spine:focus{transform:translateY(-22px) rotate(-5deg);box-shadow
 .reading{margin-top:22px;text-align:center}
 .now{border:2px dashed var(--coral);animation:pulse 2s infinite;text-decoration:none}
 @keyframes pulse{50%{box-shadow:0 0 0 10px #ff6b8b22}}
-#bookinfo{text-align:center;min-height:2em;margin-top:14px;font-style:italic;color:var(--muted)}
+#bookinfo{text-align:center;min-height:2.4em;margin-top:16px;font-weight:600;color:var(--coral)}
+.bookhint{text-align:center;margin-top:6px;color:var(--muted);font-size:.9rem}
 
 /* POEMS */
 .poems{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -259,7 +260,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   </div>
   <div class="cta">
     <a href="#about" class="btn" data-en="Get to know me ✨">Beni tanı ✨</a>
-    <button class="btn alt" data-cv data-en="My CV (PDF) 📄">Özgeçmişim (PDF) 📄</button>
+    <button class="btn alt" data-cv data-en="Download my CV (PDF) 📄">Özgeçmişimi indir (PDF) 📄</button>
   </div>
   <a class="scroll" href="#about" aria-label="Aşağı kaydır">⌄</a>
 </section>
@@ -299,7 +300,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <div class="card stat reveal"><b data-n="17">0</b>kitapla yolculuk</div>
     <div class="card stat reveal"><b data-n="2">0</b>devam eden kurs</div>
     <div class="card stat reveal"><b data-n="2">0</b>sevdiğim şiir</div>
-    <div class="card stat reveal"><b data-n="26">0</b>fotoğraf karesi</div>
+    <div class="card stat reveal"><b data-n="28">0</b>fotoğraf karesi</div>
   </div>
 </section>
 
@@ -332,7 +333,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <h2 class="title" data-en="Education & Growth">Eğitim & Gelişim</h2>
   <p class="sub" data-en="Learning is a journey that never ends">Öğrenmek bitmeyen bir yolculuk</p>
   <div class="grid">
-    <div class="card reveal"><h3>🎓 İZÜ</h3><b>İstanbul Sabahattin Zaim Üniversitesi</b><p>Sosyal Hizmet · 2. sınıf</p><br><p>Burası benim için diploma kadar, kendimi geliştirdiğim bir atölye.</p><a class="plink" href="https://www.izu.edu.tr" target="_blank" rel="noopener">izu.edu.tr →</a></div>
+    <div class="card reveal"><h3>🎓 İZÜ</h3><b>İstanbul Sabahattin Zaim Üniversitesi</b><p>Sosyal Hizmet · 2. sınıf</p><br><p>Burası benim için diploma kadar, kendimi geliştirdiğim bir atölye.</p></div>
     <div class="card reveal"><h3>🏫 Lise</h3><b>Halil Bekmezci Anadolu Lisesi</b></div>
     <div class="card reveal"><h3>🇬🇧 İngilizce</h3><p>Hedefim: konuşarak, akıcı ve cesurca iletişim kurmak.</p></div>
     <div class="card reveal"><h3>🤟 Türk İşaret Dili</h3><p>İletişimin farklı yüzlerini öğreniyorum.</p><br><span class="badge">⏳ Sertifika sürecine hazırlanıyorum</span></div>
@@ -357,8 +358,9 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <div class="headline" style="text-align:center">Rus klasikleri: en tanıdık, en derin yurt.</div><br>
     <p style="text-align:center">Dostoyevski'nin <i>İnsancıklar</i>'ıyla açılan kapı, bugün <i>Karamazov Kardeşler</i>'e uzandı. Tolstoy'un <i>Anna Karenina</i>'sı da bu yolda yoldaşım oldu. İnsanın iç dünyasındaki çelişkiler beni en çok çeken yer.</p>
     <div class="shelfwrap"><div class="shelf" id="shelf"></div></div>
-    <div id="bookinfo">Bir kitaba tıkla: Google Kitaplar'da açılır 📖</div>
-    <div class="reading"><a class="badge now" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=bks&q=Karamazov+Karde%C5%9Fler+Dostoyevski">📖 Şu an elimde: Karamazov Kardeşler</a></div>
+    <div id="bookinfo">👆 Bir kitabın üstüne bas ve kitaba git</div>
+    <div class="bookhint">Kitaba bastığında Google Kitaplar'da o kitabın sayfası yeni sekmede açılır. Oradan önizleyebilir ya da okuyabilirsin.</div>
+    <div class="reading"><a class="badge now" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=bks&q=Karamazov+Karde%C5%9Fler+Dostoyevski">📖 Şu an elimde: Karamazov Kardeşler · Kitaba git →</a></div>
   </div>
 </section>
 
@@ -514,7 +516,7 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
     <a class="mail" href="mailto:gulsahsevil085@gmail.com">📧 gulsahsevil085@gmail.com</a>
     <a class="mail" href="mailto:050325016@std.izu.edu.tr">🎓 050325016@std.izu.edu.tr (öğrenci maili)</a>
     <a class="mail" target="_blank" rel="noopener" href="https://github.com/gulsahsevil">💻 GitHub profilim</a>
-    <br><button class="btn alt" data-cv>📄 Özgeçmişimi aç / PDF kaydet</button>
+    <br><button class="btn alt" data-cv>📄 Özgeçmişimi aç / PDF olarak indir</button>
   </div>
 </section>
 
@@ -530,12 +532,12 @@ footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
   <p id="lbcap"></p>
 </div>
 
-<!-- RESMİ ÖZGEÇMİŞ (yazdırılınca sadece bu çıkar) -->
+<!-- RESMİ ÖZGEÇMİŞ (yazdırılınca / indirilince sadece bu çıkar) -->
 <div id="cvmodal">
   <div class="cvbar">
-    <button class="btn" type="button" onclick="window.print()">📄 PDF olarak kaydet / yazdır</button>
+    <button class="btn" type="button" onclick="window.print()">📄 PDF olarak indir</button>
     <button class="btn alt" type="button" id="cvclose">Kapat</button>
-    <span>Açılan pencerede "Hedef" olarak "PDF olarak kaydet" seç.</span>
+    <span>Açılan pencerede "Hedef" olarak "PDF olarak kaydet" seç, sonra Kaydet'e bas.</span>
   </div>
   <div id="cvsheet">
     <aside class="cvside">
@@ -679,13 +681,15 @@ const books=[
 ];
 const cols=["#0f766e","#0891b2","#7c3aed","#be185d","#d97706","#059669","#4f46e5","#db2777","#0d9488","#c2410c"];
 const sh=document.getElementById('shelf'),bi=document.getElementById('bookinfo');
+const bookDefault=bi.textContent;
 sh.innerHTML=books.map((b,i)=>{
   const url=b[2]?b[2]:'https://www.google.com/search?tbm=bks&q='+encodeURIComponent(b[0]+' '+b[1]);
-  return `<a class="spine" style="--i:${i};--h:${150+((i*37)%55)}px;background:${cols[i%cols.length]}" data-i="${i}" href="${url}" target="_blank" rel="noopener" title="${b[0]}">${b[0]}</a>`;
+  return `<a class="spine" style="--i:${i};--h:${150+((i*37)%55)}px;background:${cols[i%cols.length]}" data-i="${i}" href="${url}" target="_blank" rel="noopener" title="Kitaba git: ${b[0]}">${b[0]} ↗</a>`;
 }).join('');
 sh.querySelectorAll('.spine').forEach(s=>{
-  const show=()=>{const b=books[s.dataset.i];bi.textContent=`📕 ${b[0]} · ${b[1]}${b[0]==='Karamazov Kardeşler'?' · şu an okuyorum':''}`};
-  s.onmouseenter=show;s.onfocus=show;
+  const show=()=>{const b=books[s.dataset.i];bi.textContent=`📕 ${b[0]} · ${b[1]}${b[0]==='Karamazov Kardeşler'?' · şu an okuyorum':''} — bas, kitaba git →`};
+  const reset=()=>{bi.textContent=bookDefault};
+  s.onmouseenter=show;s.onfocus=show;s.onmouseleave=reset;s.onblur=reset;
 });
 
 /* Büyütme penceresi */
@@ -706,8 +710,8 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')lbMove(1);
 });
 
-/* Galeriler (dosya adı yazımı farklı olsa bile alternatifleri dener) */
-const EXT=['.jpg','.jpeg','.png','.JPG'];
+/* Galeriler: dosya adı yazımı farklı olsa bile (ı/i, ş/s, uzantı) alternatifleri dener */
+const EXT=['.jpg','.jpeg','.png','.JPG','.jpg.jpg'];
 function cands(bases){const a=[];bases.forEach(b=>EXT.forEach(x=>a.push(b+x)));return a}
 function buildGallery(boxId,items){
   const box=document.getElementById(boxId);
@@ -724,11 +728,12 @@ function buildGallery(boxId,items){
   });
 }
 const seq=(prefix,n,label)=>Array.from({length:n},(_,i)=>({b:[prefix+(i+1)],t:label+' '+(i+1)}));
+const ist=r=>['i','ı','İ','I'].map(c=>c+r);
 buildGallery('g-toz',seq('toz-sahne',3,'Toz · sahne'));
 buildGallery('g-istanbul',[
-  {b:['istanbul1'],t:'İstanbul'},
-  {b:['istanbul-nakkas-tepe2','ıstanbul-nakkas-tepe2'],t:'Nakkaştepe, İstanbul'},
-  {b:['istanbul3'],t:'İstanbul'}
+  {b:ist('stanbul1').concat(ist('stanbul-1'),ist('stanbul 1')),t:'İstanbul'},
+  {b:ist('stanbul-nakkas-tepe2').concat(ist('stanbul-nakkas-tepe-2'),ist('stanbul-nakkastepe2')),t:'Nakkaştepe, İstanbul'},
+  {b:ist('stanbul3').concat(ist('stanbul-3'),ist('stanbul 3')),t:'İstanbul'}
 ]);
 buildGallery('g-safranbolu',[
   {b:['safranbolu1'],t:'Safranbolu'},
